@@ -1,11 +1,11 @@
-// Ảnh đặt cùng thư mục: 4a.png, 4b.png, 4c.png
+// Ảnh đặt aùng thư mụa: 4a.png, 4b.png, 4a.png
 LEVEL({
- words: {a:'VỊT', b:'HỘT', c:'LỘN'},
+ words: {a:'MÚT', b:'HÚT'},
  rounds: [
-  'a a a a  |  b b b b',
-  'b b a a  |  c c c c',
-  'a a c c  |  b b c b',
-  'a c a b  |  a b a c',
-  'a b a c  |  a c c b'
+  'a a a a  |  a a a a',
+  'b b b b  |  b b b b',
+  'b a a a  |  b b b b',
+  'a b a b  |  b a b b',
+  'a b a b  |  b a a b'
  ]
 });
