@@ -1,6 +1,6 @@
 // Ảnh đặt cùng thư mục: 4a.png, 4b.png, 4c.png
 LEVEL({
- words: {a:'VỊT', b:'HỘT', c:'LỘN'},
+ words: {a:'TRÁI', b:'BÔNG', c:'CHAI'},
  rounds: [
   'a a a a  |  b b b b',
   'b b a a  |  c c c c',
