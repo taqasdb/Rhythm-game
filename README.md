@@ -1,0 +1,19 @@
+# Nói Theo Nhịp
+
+Mở `index.html` bằng Chrome, Edge hoặc Safari (giải nén cả thư mục trước).
+
+## Cấu trúc
+- `index.html`, `css/style.css`
+- `js/app.js` (trò chơi), `js/data.js` (đọc đề), `js/timing.js` (mốc nhạc)
+- `audio/background.mp3`
+- `data/quizzes.js` (danh sách đề), `data/quiz1..3/level1..6` (level6 là Extra)
+- `data/level_template/level1..3` (mẫu tạo đề)
+
+## Tự thêm đề
+1. Chép thư mục `data/quiz1` thành `data/quiz4`.
+2. Trong mỗi `levelN`, thay ảnh, giữ đúng tên: số level + chữ cái (`1a.png`, `1b.png`, `2a.png`...). Ảnh PNG, nên vuông.
+3. Muốn đổi chữ dưới ảnh hoặc thứ tự ô, sửa `level.js`. Mỗi round 8 chữ cái; dấu `|` chia hàng trên và hàng dưới.
+4. Thêm `{folder:'quiz4',name:'Bộ đề 4'}` vào `data/quizzes.js`.
+
+`level_template` là bản mẫu cho level 1-3. Level 4, 5, 6 (Extra) đang dùng tạm thứ tự của Level 3.
+Đổi nhạc thì phải sửa mốc trong `js/timing.js`.

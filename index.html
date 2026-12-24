@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nói Theo Nhịp</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main>
+<canvas id="c" width="1200" height="780"></canvas>
+<select id="quiz"></select> <select id="sec"></select>
+<button id="go">Phát</button> <button id="stop">Dừng</button> <button id="next">Next: level sau</button>
+<label>Bù trễ: <span id="ov">0</span> ms<input id="off" type="range" min="-200" max="400" step="10" value="0"></label>
+<p id="msg" role="status"></p>
+<audio id="bgm" src="audio/background.mp3" preload="auto"></audio>
+</main>
+<script src="js/timing.js"></script><script src="data/quizzes.js"></script>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body></html>
