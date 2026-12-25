@@ -19,4 +19,7 @@ function loadLevel(quiz,n){
   document.head.append(s);
  });
 }
-async function loadQuiz(quiz){const out=[];for(let i=1;i<=LEVELS.length;i++)out.push(await loadLevel(quiz,i));return out}
+async function loadQuiz(quiz){
+ if(quiz.startsWith('custom-')){const q=(await QuizStore.all()).find(x=>x.id===quiz);if(!q)throw Error('Không tìm thấy bộ đề cá nhân.');return q.levels.map(l=>{const items={};for(const [k,v] of Object.entries(l.items)){const img=new Image();img.src=v.image||'';items[k]={label:v.label||'',img}}return{items,rounds:l.rounds.map(r=>String(r).replace(/[^a-z]/gi,'').toLowerCase().split(''))}})}
+ const out=[];for(let i=1;i<=LEVELS.length;i++)out.push(await loadLevel(quiz,i));return out
+}
