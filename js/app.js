@@ -3,7 +3,7 @@ let data=null,to=0,playing=false,last=0;
 QUIZZES.forEach(q=>$('quiz').add(new Option(q.name,q.folder)));
 $('sec').add(new Option('Cả bài',-1));LEVELS.forEach((x,i)=>$('sec').add(new Option(x.n,i)));
 try{$('off').value=localStorage.getItem('off')||0;$('speed').value=localStorage.getItem('rhythm.speed')||'1'}catch(e){}
-function setSpeed(v){const n=Math.max(.75,Math.min(1.3,+v||1));au.playbackRate=n;$('speed').value=String(n);try{localStorage.setItem('rhythm.speed',String(n))}catch(e){}}
+function setSpeed(v){const n=Math.max(.75,Math.min(1.3,+v||1));au.playbackRate=n;$('speed').value=[...$('speed').options].find(o=>+o.value===n)?.value??'1';try{localStorage.setItem('rhythm.speed',$('speed').value)}catch(e){}}
 $('speed').onchange=()=>setSpeed($('speed').value);setSpeed($('speed').value);
 const show=()=>$('ov').textContent=$('off').value;show();
 $('off').oninput=()=>{show();try{localStorage.setItem('off',$('off').value)}catch(e){}};
@@ -28,7 +28,7 @@ $('next').onclick=()=>{
  play(n);
 };
 au.onended=stop;
-const mascot=new Image();mascot.src='img/linh-vat.png';
+const mascot=new Image();mascot.src='img/linh-vat.webp';
 const HARD=['Dễ','Vừa','Khá','Khó','Rất khó','Thử thách'];
 let W=0,H=0,U=1,paper,VH=0; // VH: chiều cao còn lại phía trên thanh nút
 function resize(){
@@ -119,7 +119,7 @@ function render(T){
 }
 (function loop(){
  if(playing&&au.currentTime>=to)stop();
- render(playing?au.currentTime-$('off').value/1000:null);
+ render(playing?au.currentTime-$('off').value/1000*au.playbackRate:null);
  requestAnimationFrame(loop);
 })();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});

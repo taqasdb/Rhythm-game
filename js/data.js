@@ -13,7 +13,7 @@ function loadLevel(quiz,n){
    const rounds=d.rounds.map(r=>r.replace(/[^a-z]/g,'').split(''));
    if(rounds.some(r=>r.length!==8))return fail(new Error(dir+'level.js: mỗi round cần đúng 8 chữ cái'));
    const items={};
-   for(const k of new Set(rounds.flat())){const img=new Image();img.src=dir+n+k+'.png';items[k]={label:(d.words||{})[k]||'',img}}
+   for(const k of new Set(rounds.flat())){const img=new Image();img.onerror=()=>{img.onerror=null;img.src=dir+n+k+'.png'};img.src=dir+n+k+'.webp';items[k]={label:(d.words||{})[k]||'',img}}
    ok({items,rounds});
   };
   document.head.append(s);
