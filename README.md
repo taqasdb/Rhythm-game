@@ -21,3 +21,4 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari (giải nén cả thư mục
 - v1.6: màn hình chính, thẻ bộ đề, thanh nút gọn khi chơi; chấm nhịp và bù trễ đúng theo tốc độ; thu nhỏ ảnh; bỏ file âm thanh thừa.
 - v1.7: Góc suy ngẫm (bật/tắt), nội dung trong data/quiz4/lessons.js; ảnh chuyển sang WebP (vẫn đọc được PNG nếu chưa có WebP).
 - v1.8: sửa nội dung suy ngẫm cho MÚT (mút kẹo), TÔI, BINH.
+- v1.9: sửa lỗi chọn tốc độ x0.80, x0.90, x1.10, x1.20, x1.30 bị trống và trở về x1.
