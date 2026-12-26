@@ -27,9 +27,9 @@ $('go').addEventListener('click',startTurn);$('next').addEventListener('click',s
 function tap(now=au.currentTime){
  if(!turn||turn.done||(!playing&&now===au.currentTime))return;
  const lv=LEVELS[turn.n],raw=(now-lv.run)/lv.b;
- const t=measuring?raw:raw-bias/lv.b,r=Math.floor((t+.5)/16),k=Math.round(t-r*16),id=r*16+k;
+ const t=measuring?raw:raw-bias*au.playbackRate/lv.b,r=Math.floor((t+.5)/16),k=Math.round(t-r*16),id=r*16+k;
  if(r<0||r>4||k<0||k>7)return;
- const err=(t-id)*lv.b;
+ const err=(t-id)*lv.b/au.playbackRate; // giây thực, không phụ thuộc tốc độ
  if(measuring){measuring.push(err);return board(`Đo: ${measuring.length} lần chạm`)}
  if(id in turn.cells)return; // mỗi ô chỉ tính lần chạm đầu
  const e=Math.abs(err),pt=e<.08?100:e<=.14?60:0;
@@ -44,7 +44,7 @@ function finish(ok){
  if(!turn||turn.done||measuring)return;
  const p=pct(),pts=sum(turn)*(turn.n+1);turn.done=true;turn.pts=pts;total[turn.who]+=pts;
  stamp={ok,at:performance.now(),sub:`${name(turn.who)}: ${p}% đúng nhịp, +${pts} điểm`};
- const lv=LEVELS[turn.n],t=au.currentTime-$('off').value/1000,x=(t-lv.run)/lv.b;
+ const lv=LEVELS[turn.n],t=au.currentTime-$('off').value/1000*au.playbackRate,x=(t-lv.run)/lv.b;
  const r=Math.max(0,Math.min(4,Math.floor((x+8)/16))),inRun=x>=0&&x<72&&x-r*16>=0&&x-r*16<8;
  frozen=!ok&&inRun?t:lv.run+(r*16-.01)*lv.b;
  let step=10;const fade=setInterval(()=>{au.volume=Math.max(0,--step/10);if(step<=0){clearInterval(fade);stop();au.volume=1}},40); // iPhone không cho chỉnh volume: vẫn dừng sau 0,4 s

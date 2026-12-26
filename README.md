@@ -17,3 +17,7 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari (giải nén cả thư mục
 
 `level_template` là bản mẫu cho level 1-3. Level 4, 5, 6 (Extra) đang dùng tạm thứ tự của Level 3.
 Đổi nhạc thì phải sửa mốc trong `js/timing.js`.
+
+- v1.6: màn hình chính, thẻ bộ đề, thanh nút gọn khi chơi; chấm nhịp và bù trễ đúng theo tốc độ; thu nhỏ ảnh; bỏ file âm thanh thừa.
+- v1.7: Góc suy ngẫm (bật/tắt), nội dung trong data/quiz4/lessons.js; ảnh chuyển sang WebP (vẫn đọc được PNG nếu chưa có WebP).
+- v1.8: sửa nội dung suy ngẫm cho MÚT (mút kẹo), TÔI, BINH.
