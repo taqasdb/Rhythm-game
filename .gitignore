@@ -9,6 +9,9 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+*.txt
+*.diff
+*.patch
 
 # Audio/media nặng nếu bạn quản lý riêng (bỏ comment nếu cần)
 # audio/*.wav
