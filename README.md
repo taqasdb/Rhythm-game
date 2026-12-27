@@ -23,3 +23,7 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari (giải nén cả thư mục
 - v1.8: sửa nội dung suy ngẫm cho MÚT (mút kẹo), TÔI, BINH.
 - v1.9: sửa lỗi chọn tốc độ x0.80, x0.90, x1.10, x1.20, x1.30 bị trống và trở về x1.
 - v1.10: trò chuyện kiểu hội thoại: khung cảnh, chữ chạy, linh vật mấp máy, chớp mắt, đổi tư thế (img/carlo/).
+
+### Định hướng phát triển
+- v1.11: Nền trò chuyện chân thật hơn, làm mờ nền; Khi chơi cả đề bài thì không nên dừng lại tại mỗi level gây mất hứng.
+- v1.12: Giao diện trò chuyện kiểu chọn lựa giống như các thẻ chân thật hơn, gộp các từ trùng của các levels.
