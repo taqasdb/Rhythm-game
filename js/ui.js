@@ -19,7 +19,7 @@ function cards(){
  const box=$('cards'),sel=$('quiz');box.textContent='';
  for(const o of sel.options){
   const b=document.createElement('button');b.className='card'+(o.value===sel.value?' on':'');
-  if(o.dataset.custom)b.append('✎');else{const im=new Image();im.onerror=()=>{im.onerror=null;im.src=`data/${o.value}/level1/1a.png`};im.src=`data/${o.value}/level1/1a.webp`;im.alt='';b.append(im)}
+  if(o.dataset.custom)b.append('✎');else{const im=new Image(),c=QUIZZES.find(q=>q.folder===o.value)?.cover;if(KEYWORDS[c])im.src='data/keywords/img/'+KEYWORDS[c].image;im.alt='';b.append(im)}
   const s=document.createElement('span');s.textContent=o.text.replace('✎ ','');b.append(s);
   b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));cards()};box.append(b);
  }

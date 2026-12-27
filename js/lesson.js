@@ -2,11 +2,7 @@
 window.LESSONS={};
 let lessonOn=true,asked=null;
 try{lessonOn=localStorage.getItem('lesson')!=='0'}catch(e){}
-function loadLessons(){
- window.LESSONS={};const q=$('quiz').value;if(q.startsWith('custom-'))return;
- const s=document.createElement('script');s.src=`data/${q}/lessons.js`;s.onload=s.onerror=()=>s.remove();document.head.append(s);
-}
-$('quiz').addEventListener('change',loadLessons);loadLessons();
+const played=new Set();
 const talk=document.createElement('div');talk.id='talk';talk.hidden=true;
 talk.innerHTML=`<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="1200" height="700" fill="#aee0ff"/><circle cx="1010" cy="110" r="60" fill="#ffe27a"/>
@@ -42,18 +38,27 @@ setInterval(()=>{
  else pose(tick%70<3?'cho_nham':'cho'); // thỉnh thoảng chớp mắt
 },55);
 $('dialog').onclick=()=>shown=full.length; // chạm để hiện hết câu
-function openTalk(n){
- const items=Object.values(data[n].items);
- const next=()=>{talk.hidden=true;const m=(n+1)%LEVELS.length;if(+$('sec').value>=0)$('sec').value=m;play(m)};
- const after=()=>[btn('Xem hình khác',menu),hostOn?btn('Đóng',()=>talk.hidden=true):btn('Level tiếp ▶',next)];
- function menu(){view('Chào bạn! Lượt vừa rồi vui ghê. Hình nào làm bạn nhớ nhất?','hello',
-  ...items.map(it=>btn(it.label,()=>ask(it),it.img)),btn('Bỏ qua',hostOn?()=>talk.hidden=true:next))}
+function openTalk(levels){
+ const map=new Map();
+ for(const n of levels)for(const it of Object.values(data[n].items)){
+  const e=map.get(it.label)||{...it,at:[]};e.at.push(LEVELS[n].n.replace('Level ','L'));map.set(it.label,e)}
+ const items=[...map.values()],done=new Set(),MAX=3;
+ const close=()=>{talk.hidden=true;talk.classList.remove('choose')};
+ const end=()=>btn('Kết thúc',close);
+ function menu(){
+  talk.classList.remove('choose');
+  if(done.size>=Math.min(MAX,items.length))return view('Cảm ơn bạn đã trò chuyện với mình. Hẹn gặp lại nhé!','yes',end());
+  view(levels.length>1?'Bạn đã đi hết chặng đường rồi! Trong cả bài, hình nào làm bạn nhớ nhất?':'Chào bạn! Lượt vừa rồi vui ghê. Hình nào làm bạn nhớ nhất?','hello',
+   ...items.map(it=>{const b=btn(it.label,()=>ask(it),it.img),t=document.createElement('small');t.textContent=done.has(it.label)?'⭐':it.at.join(' · ');b.append(t);b.disabled=done.has(it.label);return b}),end())
+ }
  function ask(it){
-  const l=LESSONS[it.label];
-  if(!l)return view(`Bạn chọn “${it.label}” à? Theo bạn, gặp điều này mình có thể làm gì tốt? Kể cho mọi người nghe nhé!`,'ask',...after());
-  const a=btn(l[1],()=>view(`Hay quá! ${l[3]}`,'yes',...after()));
-  const b=btn(l[2],()=>{b.disabled=true;view(`Mình thử nghĩ thêm chút nhé! ${l[0]}`,'retry',a,b)});
-  view(`Bạn chọn “${it.label}” à? ${l[0]}`,'ask',...(Math.random()<.5?[a,b]:[b,a]));
+  talk.classList.add('choose');done.add(it.label);
+  const l=it.lesson||Object.values(KEYWORDS).find(w=>w.word===it.label)?.lesson;
+  const big=()=>{const i=it.img.cloneNode();i.className='focus';return i};
+  const back=()=>{const x=btn('↩ Quay lại',menu);x.className='corner left';return x};
+  const tools=[big(),back()];
+  if(l){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back()));h.className='corner right';tools.push(h)}
+  view(l?`“${it.label}”: ${l[0]}`:`Bạn nghĩ gì khi thấy “${it.label}”? Bạn nên làm gì?`,'ask',...tools);
  }
  talk.hidden=false;menu();
 }
@@ -63,17 +68,20 @@ $('lesson').checked=lessonOn;
 $('lesson').onchange=()=>{lessonOn=$('lesson').checked;try{localStorage.setItem('lesson',lessonOn?'1':'0')}catch(e){}};
 $('solo').addEventListener('click',()=>{try{$('lesson').checked=lessonOn=localStorage.getItem('lesson')!=='0'}catch(e){}});
 $('duel').addEventListener('click',()=>{$('lesson').checked=lessonOn=false}); // đối kháng mặc định tắt
-$('go').addEventListener('click',()=>{asked=null;talk.hidden=true});
+$('go').addEventListener('click',()=>{asked=null;played.clear();talk.hidden=true});
 $('next').addEventListener('click',()=>{asked=null;talk.hidden=true});
-$('home-btn').addEventListener('click',()=>talk.hidden=true);
+$('home-btn').addEventListener('click',()=>{talk.hidden=true;played.clear()});
 setInterval(()=>{
  if(!lessonOn||!data||!talk.hidden||!home.hidden)return;
  if(hostOn){ // chỉ mở sau khi đã chấm xong lượt
-  if(turn&&turn.done&&asked!==turn&&performance.now()-stamp.at>2500){asked=turn;openTalk(turn.n)}
+  if(turn&&turn.done&&asked!==turn&&performance.now()-stamp.at>2500){asked=turn;openTalk([turn.n])}
   return;
  }
  if(!playing)return;
  const n=LEVELS.findIndex(x=>au.currentTime<x.z);if(n<0)return;
- const lv=LEVELS[n];
- if(au.currentTime>Math.min(lv.run+72*lv.b,lv.z-.2)){stop();openTalk(n)}
+ const lv=LEVELS[n],all=+$('sec').value<0;
+ if(au.currentTime>=lv.run)played.add(n); // chỉ tính level đã thật sự chơi
+ if((!all||n===LEVELS.length-1)&&au.currentTime>Math.min(lv.run+72*lv.b,lv.z-.2)){
+  stop();const list=all?[...played].sort():[n];played.clear();openTalk(list);
+ }
 },60);

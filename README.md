@@ -27,3 +27,8 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari (giải nén cả thư mục
 ### Định hướng phát triển
 - v1.11: Nền trò chuyện chân thật hơn, làm mờ nền; Khi chơi cả đề bài thì không nên dừng lại tại mỗi level gây mất hứng.
 - v1.12: Giao diện trò chuyện kiểu chọn lựa giống như các thẻ chân thật hơn, gộp các từ trùng của các levels.
+
+## v4.0
+Kho từ khóa chung ở data/keywords (ảnh + keywords.js); mỗi đề là data/quizN/level1.js … level6.js (level6 là Extra). Thêm từ mới: bỏ ảnh vào data/keywords/img, thêm một mục trong keywords.js (mã không dấu, không trùng). Trò chuyện chỉ hiện ở cuối, tối đa 3 hình.
+- v4.1: ảnh của kho chuyển vào data/keywords/img/.
+- v4.2: câu hỏi mở + Hint / Quay lại; chủ đề (js/themes.js) lọc bộ đề và đổi giao diện; thêm đề Giáng Sinh, Tết, Mùa Hè.

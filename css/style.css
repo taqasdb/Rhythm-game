@@ -63,3 +63,17 @@ body.playing .idle{display:none}
 #more{position:absolute;right:16px;bottom:6px;color:#c9a25a}#more[hidden]{display:none}
 #talk small{background:#fffc;border-radius:8px;padding:1px 8px;font-size:12px}
 #home input[type=checkbox]{width:auto}#home label{justify-content:center}
+
+/* v4.0: chọn hình và thẻ lựa chọn */
+#picks .card{position:relative}#picks .card small{display:block;font-size:11px;background:none}
+#picks{max-height:50vh;overflow:auto;width:min(900px,100%);flex:none}
+#talk.choose .scene{filter:blur(5px) brightness(.45)}
+#picks .focus{height:min(18vh,150px);flex-basis:100%;object-fit:contain}
+#picks .choice{width:min(230px,42vw);min-height:100px;font-size:18px;border-width:3px;border-radius:18px}
+#picks .card{width:86px;padding:5px;gap:3px}#picks .card img{width:48px;height:48px}
+
+/* v4.2 */
+#chips{margin:4px 0 10px}#chips button.on{background:#15233b;color:#fff}.card[hidden]{display:none}
+#picks .corner{position:fixed;bottom:8px;font-size:14px;padding:8px 14px;z-index:2}
+#picks .corner.left{left:10px}#picks .corner.right{right:10px}
+#talk.choose{padding-bottom:56px}#picks .focus{height:min(22vh,180px)}

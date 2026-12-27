@@ -36,7 +36,7 @@ function resize(){
  U=Math.min(W/1280,H/720);
  // nền giấy nhàu kẻ ô, vẽ sẵn một lần
  paper=document.createElement('canvas');paper.width=W;paper.height=H;
- const p=paper.getContext('2d');p.fillStyle='#f1f0ec';p.fillRect(0,0,W,H);
+ const p=paper.getContext('2d');p.fillStyle=(typeof theme!=='undefined'&&theme.bg)||'#f1f0ec';p.fillRect(0,0,W,H);
  let n=7;const rnd=()=>(n=n*16807%2147483647)/2147483647;
  for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*H,r=(80+rnd()*220)*d;
   p.fillStyle=rnd()<.5?'#ffffff70':'#00000006';p.beginPath();p.moveTo(x,y);
@@ -61,7 +61,7 @@ const STICKERS=[
 function stickers(time,beat){
  const m=95*U,pos=[[m,m],[W-m,m],[m,VH-m],[W-m,VH-m]],hit=beat===null?0:Math.max(0,1-(beat%1)*3);
  pos.forEach(([x,y],i)=>{g.save();g.translate(x,y);const s=U*(1+.07*hit);g.scale(s,s);
-  g.rotate(Math.sin(time*3+i*1.7)*.14);STICKERS[i]();g.restore()});
+  g.rotate(Math.sin(time*3+i*1.7)*.14);if(typeof theme!=='undefined'&&theme.icons){g.font='100px sans-serif';g.shadowColor='#0005';g.shadowBlur=8;g.fillText(theme.icons[i],0,0)}else STICKERS[i]();g.restore()});
 }
 function drawMascot(x,bottom,h,beat){
  if(!mascot.naturalWidth)return;

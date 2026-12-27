@@ -1,19 +1,20 @@
-// Đọc data/<quiz>/level<N>/level.js. Dùng thẻ script nên mở trực tiếp index.html vẫn chạy.
+// Đọc data/<quiz>/level<N>.js; chữ và ảnh lấy từ kho data/keywords. Dùng thẻ script nên mở trực tiếp vẫn chạy.
 let pending=null;
 window.LEVEL=d=>pending=d;
 function loadLevel(quiz,n){
- const dir=`data/${quiz}/level${n}/`;
+ const path=`data/${quiz}/level${n}.js`;
  return new Promise((ok,fail)=>{
-  const s=document.createElement('script');pending=null;
-  s.src=dir+'level.js';
-  s.onerror=()=>fail(new Error('Thiếu file '+s.src));
+  const s=document.createElement('script');pending=null;s.src=path;
+  s.onerror=()=>fail(new Error('Thiếu file '+path));
   s.onload=()=>{
    s.remove();const d=pending;
-   if(!d||!d.rounds||d.rounds.length!==5)return fail(new Error(dir+'level.js cần có đúng 5 rounds'));
+   if(!d||!d.rounds||d.rounds.length!==5)return fail(new Error(path+' cần có đúng 5 rounds'));
    const rounds=d.rounds.map(r=>r.replace(/[^a-z]/g,'').split(''));
-   if(rounds.some(r=>r.length!==8))return fail(new Error(dir+'level.js: mỗi round cần đúng 8 chữ cái'));
+   if(rounds.some(r=>r.length!==8))return fail(new Error(path+': mỗi round cần đúng 8 chữ cái'));
    const items={};
-   for(const k of new Set(rounds.flat())){const img=new Image();img.onerror=()=>{img.onerror=null;img.src=dir+n+k+'.png'};img.src=dir+n+k+'.webp';items[k]={label:(d.words||{})[k]||'',img}}
+   for(const k of new Set(rounds.flat())){const id=(d.words||{})[k],w=KEYWORDS[id];
+    if(!w)return fail(new Error(`${path}: ô "${k}" gọi từ "${id}" chưa có trong kho`));
+    const img=new Image();img.src='data/keywords/img/'+w.image;items[k]={label:w.word,img,lesson:w.lesson}}
    ok({items,rounds});
   };
   document.head.append(s);
