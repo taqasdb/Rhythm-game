@@ -77,3 +77,7 @@ body.playing .idle{display:none}
 #picks .corner{position:fixed;bottom:8px;font-size:14px;padding:8px 14px;z-index:2}
 #picks .corner.left{left:10px}#picks .corner.right{right:10px}
 #talk.choose{padding-bottom:56px}#picks .focus{height:min(22vh,180px)}
+
+/* v4.3: màn chính thân thiện hơn khi có chủ đề */
+#home.themed .box{background:#fffdf8ee;border-radius:28px;padding:18px;box-shadow:0 10px 30px #0004;border:3px solid #fff}
+.card,.big{border-radius:18px;transition:transform .15s}.card:hover,.big:hover{transform:translateY(-3px)}

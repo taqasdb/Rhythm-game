@@ -32,3 +32,5 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari (giải nén cả thư mục
 Kho từ khóa chung ở data/keywords (ảnh + keywords.js); mỗi đề là data/quizN/level1.js … level6.js (level6 là Extra). Thêm từ mới: bỏ ảnh vào data/keywords/img, thêm một mục trong keywords.js (mã không dấu, không trùng). Trò chuyện chỉ hiện ở cuối, tối đa 3 hình.
 - v4.1: ảnh của kho chuyển vào data/keywords/img/.
 - v4.2: câu hỏi mở + Hint / Quay lại; chủ đề (js/themes.js) lọc bộ đề và đổi giao diện; thêm đề Giáng Sinh, Tết, Mùa Hè.
+- v4.3: linh vật hoạt hình cắt từ video (img/carlo); theme Giáng Sinh, Tết dùng ảnh nền và vật trang trí đổi theo round (img/theme).
+- v4.4: nền Tết và Trung Thu mới, đề Trung Thu; 2 nhân vật quay vào giữa, đổi theo level; tôn kính động; câu hỏi theo loại từ (type).

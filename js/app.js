@@ -41,12 +41,16 @@ function resize(){
  for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*H,r=(80+rnd()*220)*d;
   p.fillStyle=rnd()<.5?'#ffffff70':'#00000006';p.beginPath();p.moveTo(x,y);
   p.lineTo(x+r,y+(rnd()-.5)*r);p.lineTo(x+(rnd()-.3)*r,y+r*.7);p.fill()}
+ const photo=typeof theme!=='undefined'&&theme.photo&&pic(theme.photo);
+ if(photo&&photo.naturalWidth){const k=Math.max(W/photo.naturalWidth,H/photo.naturalHeight),w=photo.naturalWidth*k,h=photo.naturalHeight*k;p.drawImage(photo,(W-w)/2,H-h,w,h);return}
  p.strokeStyle='#8fa6b82b';p.lineWidth=d;const q=28*d;p.beginPath();
  for(let x=0;x<W;x+=q){p.moveTo(x,0);p.lineTo(x,H)}
  for(let y=0;y<H;y+=q){p.moveTo(0,y);p.lineTo(W,y)}p.stroke();
 }
 addEventListener('resize',resize);resize();
-function text(s,x,y,size,color='#111',max=W>H?W-420*U:W*.92){g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.font=`900 ${size}px system-ui,sans-serif`;g.fillText(s,x,y,max)}
+let onCard=false;
+function text(s,x,y,size,color='#111',max=W>H?W-420*U:W*.92){g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.font=`900 ${size}px system-ui,sans-serif`;
+ if(!onCard&&typeof theme!=='undefined'&&theme.dark){g.strokeStyle='#fff';g.lineWidth=size*.2;g.lineJoin='round';g.strokeText(s,x,y,max)}g.fillText(s,x,y,max)}
 // sticker cắt dán tự vẽ: viền trắng dày + bóng
 function shape(d,fill){const p=new Path2D(d);g.strokeStyle='#fff';g.lineWidth=14;g.lineJoin='round';
  g.shadowColor='#0004';g.shadowBlur=8;g.shadowOffsetY=5;g.stroke(p);g.shadowColor='transparent';
@@ -59,6 +63,14 @@ const STICKERS=[
  ()=>{shape('M0 -65C45 -65 55 -15 28 10Q18 22 18 35H-18Q-18 22 -28 10C-55 -15 -45 -65 0 -65Z','#ffd84d');shape('M-18 38h36v26h-36Z','#9aa3ad')}
 ];
 function stickers(time,beat){
+ if(typeof theme!=='undefined'&&theme.pairs){ // hai nhân vật, luôn quay mặt vào giữa
+  const wide=W>VH,size=(wide?230:300)*U*(wide?1:1.3),mid=theme.place==='mid';
+  theme.pairs[decoStep()].forEach((n,i)=>{const im=pic(n);if(!im.naturalWidth)return;
+   const k=size*(zoom[n]||1)/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;
+   const x=i?W-w/2-8*U:w/2+8*U,y=mid&&wide?VH*.53:VH-h/2-(mid?120*U:8*U);
+   g.save();g.translate(x,y+Math.sin(time*2+i*3)*5*U);if(face[n]===(i?'R':'L'))g.scale(-1,1);g.drawImage(im,-w/2,-h/2,w,h);g.restore()});
+  return;
+ }
  const m=95*U,pos=[[m,m],[W-m,m],[m,VH-m],[W-m,VH-m]],hit=beat===null?0:Math.max(0,1-(beat%1)*3);
  pos.forEach(([x,y],i)=>{g.save();g.translate(x,y);const s=U*(1+.07*hit);g.scale(s,s);
   g.rotate(Math.sin(time*3+i*1.7)*.14);if(typeof theme!=='undefined'&&theme.icons){g.font='100px sans-serif';g.shadowColor='#0005';g.shadowBlur=8;g.fillText(theme.icons[i],0,0)}else STICKERS[i]();g.restore()});
@@ -69,6 +81,7 @@ function drawMascot(x,bottom,h,beat){
  g.drawImage(mascot,x-w/2,bottom-h-j,w,h);
 }
 function card(it,x,y,cw,ch,on,pop,zoom){
+ onCard=true;
  g.save();g.translate(x,y);
  // nảy tại chỗ, hơi méo rồi đứng yên
  const e=1+2.7*Math.pow(pop-1,3)+1.7*Math.pow(pop-1,2),sq=Math.sin(pop*Math.PI)*.08;
@@ -79,7 +92,7 @@ function card(it,x,y,cw,ch,on,pop,zoom){
  if(img.complete&&img.naturalWidth){const s=Math.min(cw*.82/img.naturalWidth,(ch*.86-label)/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;
   g.drawImage(img,-w/2,-label*.55-h/2,w,h)}else text('?',0,-label/2,ch*.4);
  if(label)text(it.label,0,ch*.36,ch*.14,'#111',cw*.9);
- g.restore();
+ g.restore();onCard=false;
 }
 function render(T){
  g.textAlign='center';g.textBaseline='middle';g.drawImage(paper,0,0);

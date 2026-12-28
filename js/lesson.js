@@ -18,7 +18,7 @@ talk.innerHTML=`<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="x
 <div class="dialog" id="dialog"><b class="name">Carlo</b><p id="say" aria-live="polite"></p><span id="more">▼</span></div>
 <small>Lời thoại do trò chơi soạn, không phải trích lời Thánh Carlo.</small>`;
 document.body.append(talk);
-const POSE={};for(const k of ['noi','noi_ngam','cho','cho_nham','suynghi','vui','diudang']){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}
+const POSE={};for(const k of ['noi','suytu','nghe','tonkinh']){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}
 const pose=k=>{const f=$('face');if(f.dataset.k!==k){f.dataset.k=k;f.src=POSE[k].src}};
 let full='',shown=0,mood='hello',tick=0,choices=[];
 function btn(label,fn,img){const b=document.createElement('button');if(img){const i=img.cloneNode();i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
@@ -33,9 +33,8 @@ setInterval(()=>{
  if(typing)shown=Math.min(full.length,shown+2);
  $('say').textContent=full.slice(0,shown);$('more').hidden=!typing;
  if(!typing&&choices.length){$('picks').replaceChildren(...choices);choices=[]}
- if(mood==='yes')pose('vui');else if(mood==='retry')pose('diudang');
- else if(typing)pose(mood==='ask'?'suynghi':tick%6<3?'noi':'noi_ngam');
- else pose(tick%70<3?'cho_nham':'cho'); // thỉnh thoảng chớp mắt
+ // mỗi biểu cảm là một đoạn hoạt hình ngắn
+ pose(mood==='ask'?(typing?'suytu':'nghe'):mood==='retry'&&typing?'noi':typing&&mood!=='yes'?'noi':'tonkinh');
 },55);
 $('dialog').onclick=()=>shown=full.length; // chạm để hiện hết câu
 function openTalk(levels){
@@ -47,7 +46,7 @@ function openTalk(levels){
  const end=()=>btn('Kết thúc',close);
  function menu(){
   talk.classList.remove('choose');
-  if(done.size>=Math.min(MAX,items.length))return view('Cảm ơn bạn đã trò chuyện với mình. Hẹn gặp lại nhé!','yes',end());
+  if(done.size>=Math.min(MAX,items.length))return view('Cảm ơn bạn đã trò chuyện với mình. Hẹn gặp lại nhé!','hello',end());
   view(levels.length>1?'Bạn đã đi hết chặng đường rồi! Trong cả bài, hình nào làm bạn nhớ nhất?':'Chào bạn! Lượt vừa rồi vui ghê. Hình nào làm bạn nhớ nhất?','hello',
    ...items.map(it=>{const b=btn(it.label,()=>ask(it),it.img),t=document.createElement('small');t.textContent=done.has(it.label)?'⭐':it.at.join(' · ');b.append(t);b.disabled=done.has(it.label);return b}),end())
  }
@@ -58,7 +57,8 @@ function openTalk(levels){
   const back=()=>{const x=btn('↩ Quay lại',menu);x.className='corner left';return x};
   const tools=[big(),back()];
   if(l){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back()));h.className='corner right';tools.push(h)}
-  view(l?`“${it.label}”: ${l[0]}`:`Bạn nghĩ gì khi thấy “${it.label}”? Bạn nên làm gì?`,'ask',...tools);
+  const type=Object.values(KEYWORDS).find(w=>w.word===it.label)?.type,x=it.label.toLowerCase();
+  view(type==='hanh-vi'?`Hành vi “${x}” có xứng đáng với nhân phẩm mà Chúa ban cho bạn không?`:type==='khac'?`“${x}” gợi cho bạn điều gì về Chúa?`:`Theo bạn, “${x}” có thể làm gì để vinh danh Chúa?`,'ask',...tools);
  }
  talk.hidden=false;menu();
 }

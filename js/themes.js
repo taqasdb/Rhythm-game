@@ -1,17 +1,29 @@
 // Mỗi chủ đề một mục: màu nền, 4 sticker góc, màu trời và đất sau lưng Carlo.
 const THEMES={
  '':{name:'Mặc định'},
- 'giang-sinh':{name:'🎄 Giáng Sinh',bg:'#dbe8f7',icons:['⭐','🔔','🎁','🎄'],sky:'#1f3a68',hill:'#eef4fb'},
- 'tet':{name:'🧧 Tết',bg:'#fdeccd',icons:['🌼','🌸','🧧','🏮'],sky:'#ffd9a0',hill:'#d9534f'},
+ 'giang-sinh':{name:'🎄 Giáng Sinh',bg:'#dbe8f7',photo:'noel-bg',dark:false,place:'bottom',pairs:[['noel4','noel3'],['noel2','noel5'],['noel1','noel3']],icons:['⭐','🔔','🎁','🎄'],sky:'#1f3a68',hill:'#eef4fb'},
+ 'tet':{name:'🧧 Tết',bg:'#fdeccd',photo:'tet-bg',dark:true,place:'bottom',pairs:[['tet-lan','tet-gai'],['tet-banh','tet-gai'],['tet-lan','tet-banh']],icons:['🌼','🌸','🧧','🏮'],sky:'#ffd9a0',hill:'#d9534f'},
+ 'trung-thu':{name:'🏮 Trung Thu',bg:'#3a2150',photo:'thu-bg',dark:true,place:'mid',pairs:[['tho','lan-thu'],['hang','tien'],['lan-thu','hang']],icons:['🌕','🏮','🥮','🐇'],sky:'#3a2150',hill:'#c0453c'},
  'he':{name:'🌞 Mùa Hè',bg:'#d9f2fb',icons:['🌞','🍦','🪁','🌊'],sky:'#8fd8ff',hill:'#f4d58d'}
 };
+const art={};
+function pic(n){if(!art[n]){art[n]=new Image();art[n].onload=()=>resize();art[n].src=`img/theme/${n}.webp`}return art[n]}
+// vật trang trí chỉ đổi khi qua level. face: hướng nhìn gốc của hình, để lật cho quay vào giữa
+const zoom={'tet-lan':1.35}; // phóng để cậu bé cầm lân cao bằng hai bạn kia
+const face={'tet-lan':'L','noel3':'L','tet-gai':'L','tet-banh':'L',tho:'R',hang:'R','lan-thu':'R',tien:'R'};
+function decoStep(){
+ const n=playing?LEVELS.findIndex(x=>au.currentTime<x.z):0;return Math.max(0,n)>>1;
+}
 let theme=THEMES[''],filter='all',plainLook=false;
 try{plainLook=localStorage.getItem('plain')==='1'}catch(e){}
 function applyTheme(){
  const q=$('quiz'),t=q.selectedOptions[0]?.dataset.theme??QUIZZES.find(x=>x.folder===q.value)?.theme??'';
  theme=plainLook?THEMES['']:THEMES[t]||THEMES[''];
- home.style.background=theme.bg||'';
- const sc=talk.querySelector('.scene');
+ home.style.background=theme.photo?`url(img/theme/${theme.photo}.webp) center/cover`:theme.bg||'';
+ home.classList.toggle('themed',!!theme.bg);
+ (theme.pairs||[]).flat().forEach(pic);if(theme.photo)pic(theme.photo);
+ talk.style.background=theme.photo?`url(img/theme/${theme.photo}.webp) center/cover`:'';
+ const sc=talk.querySelector('.scene');sc.style.display=theme.photo?'none':'';
  sc.querySelector('rect').setAttribute('fill',theme.sky||'#aee0ff');
  sc.querySelectorAll('path')[0].setAttribute('fill',theme.hill||'#9bd67a');
  sc.querySelectorAll('path')[4].setAttribute('fill',theme.hill||'#7cc463');
