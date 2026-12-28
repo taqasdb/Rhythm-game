@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),g=$('c').getContext('2d'),au=$('bgm');
+const $=id=>document.getElementById(id),g=$('c').getContext('2d'),au=new MusicPlayer();
 let data=null,to=0,playing=false,last=0;
 QUIZZES.forEach(q=>$('quiz').add(new Option(q.name,q.folder)));
 $('sec').add(new Option('Cả bài',-1));LEVELS.forEach((x,i)=>$('sec').add(new Option(x.n,i)));
@@ -18,7 +18,7 @@ function play(i){
  if(!data)return;
  const all=+$('sec').value<0,a=i<0?0:LEVELS[i].a;
  to=all?Infinity:LEVELS[i].z;last=Math.max(i,0);au.currentTime=a;setSpeed($('speed').value);playing=true;
- au.play().catch(()=>{playing=false;$('msg').textContent='Không phát được audio/background.mp3'});
+ au.play().catch(()=>{playing=false;$('msg').textContent='Không phát được nhạc của game'});
 }
 $('go').onclick=()=>play(+$('sec').value);
 $('stop').onclick=stop;
