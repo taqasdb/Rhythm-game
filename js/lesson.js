@@ -18,7 +18,7 @@ talk.innerHTML=`<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="x
 <div class="dialog" id="dialog"><b class="name">Carlo</b><p id="say" aria-live="polite"></p><span id="more">▼</span></div>
 <small>Lời thoại do trò chơi soạn, không phải trích lời Thánh Carlo.</small>`;
 document.body.append(talk);
-const POSE={};for(const k of ['noi','suytu','nghe','tonkinh']){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}
+const POSE={};for(const k of ['idle','talk','thinking','correct','sad']){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}
 const pose=k=>{const f=$('face');if(f.dataset.k!==k){f.dataset.k=k;f.src=POSE[k].src}};
 let full='',shown=0,mood='hello',tick=0,choices=[];
 function btn(label,fn,img){const b=document.createElement('button');if(img){const i=img.cloneNode();i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
@@ -34,7 +34,8 @@ setInterval(()=>{
  $('say').textContent=full.slice(0,shown);$('more').hidden=!typing;
  if(!typing&&choices.length){$('picks').replaceChildren(...choices);choices=[]}
  // mỗi biểu cảm là một đoạn hoạt hình ngắn
- pose(mood==='ask'?(typing?'suytu':'nghe'):mood==='retry'&&typing?'noi':typing&&mood!=='yes'?'noi':'tonkinh');
+ const bad=mood==='ask'&&/“(táng|hút|tức)”/.test(full); // hành vi gây hại: Carlo buồn
+ pose(bad?'sad':mood==='ask'?'thinking':mood==='yes'?'correct':typing?'talk':mood==='retry'?'correct':'idle');
 },55);
 $('dialog').onclick=()=>shown=full.length; // chạm để hiện hết câu
 function openTalk(levels){
@@ -46,7 +47,7 @@ function openTalk(levels){
  const end=()=>btn('Kết thúc',close);
  function menu(){
   talk.classList.remove('choose');
-  if(done.size>=Math.min(MAX,items.length))return view('Cảm ơn bạn đã trò chuyện với mình. Hẹn gặp lại nhé!','hello',end());
+  if(done.size>=Math.min(MAX,items.length))return view('Cảm ơn bạn đã trò chuyện với mình. Hẹn gặp lại nhé!','yes',end());
   view(levels.length>1?'Bạn đã đi hết chặng đường rồi! Trong cả bài, hình nào làm bạn nhớ nhất?':'Chào bạn! Lượt vừa rồi vui ghê. Hình nào làm bạn nhớ nhất?','hello',
    ...items.map(it=>{const b=btn(it.label,()=>ask(it),it.img),t=document.createElement('small');t.textContent=done.has(it.label)?'⭐':it.at.join(' · ');b.append(t);b.disabled=done.has(it.label);return b}),end())
  }
