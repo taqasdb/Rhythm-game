@@ -3,7 +3,7 @@ const el=(tag,id,html='')=>{const e=document.createElement(tag);e.id=id;e.innerH
 const home=el('div','home',`<div class="box"><h1><span>TRÒ CHƠI</span>NÓI THEO NHỊP</h1>
 <h2>Chọn bộ đề</h2><div id="cards"></div>
 <div class="row"><button id="solo" class="big">▶ Chơi đơn</button><button id="duel" class="big">🎮 Đối kháng</button></div>
-<details><summary>🗂 Quản lý đề</summary><div id="manage" class="row"></div></details></div>`);
+<details><summary>🗂 Quản lý đề</summary><div id="manage" class="row"></div><p><a href="kho.html">📚 Kho từ khóa</a></p></details></div>`);
 document.body.append(home);
 const settings=el('div','settings');settings.hidden=true;
 settings.append($('speed').parentElement,$('off').parentElement);

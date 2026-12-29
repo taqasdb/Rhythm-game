@@ -4,6 +4,7 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
 
 ## Cấu trúc
 - `index.html`, `css/style.css`
+- `kho.html`: tra cứu và sửa kho từ khóa
 - `js/`: `app.js` (trò chơi), `data.js` (đọc đề), `timing.js` (nhịp 6 level), `music.js` (phát nhạc), `themes.js` (chủ đề),
   `lesson.js` (Góc suy ngẫm), `host.js` (đối kháng), `editor.js`, `zip.js`, `ui.js`
 - `js/music/`: mẫu âm và bản nhạc của `default`, `noel`, `tet`, `he`, `thu`
@@ -16,6 +17,13 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
    (`word`, `image`, `type`: hanh-vi | danh-tu | khac, `lesson`: [hỏi, gợi ý, điều rút ra] nếu có). Mã không dấu, không trùng.
 2. Chép một thư mục `data/quizN`, sửa `words` và `rounds` trong các file `level*.js` (mỗi round 8 ô).
 3. Thêm một dòng vào `data/quizzes.js` (`folder`, `name`, `cover`, `theme`).
+
+## Kho từ khóa (kho.html)
+Mở `kho.html` (hoặc Quản lý đề → Kho từ khóa).
+- Tìm có dấu hoặc không dấu; lọc theo loại từ, chủ đề, bộ đề, từ chưa dùng.
+- Sửa chữ, loại, chủ đề, gợi ý, điều rút ra. Ô đã sửa có viền cam.
+- Bấm **Tải keywords.js**, chép đè vào `data/keywords/keywords.js` rồi đăng lại. Trang không tự ghi vào dự án; đóng trang khi chưa tải sẽ mất bản sửa.
+- Thêm từ mới hoặc đổi ảnh vẫn làm theo mục trên.
 
 ## Cần kiểm tra
 - iPhone và Android thật: nhạc, khớp nhịp ở các tốc độ, quay ngang.
@@ -48,3 +56,4 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
   Linh vật dùng 5 đoạn hoạt hình mới trong img/carlo/: idle, talk, thinking, correct, sad.
 - v4.6: Hint cho mọi từ (cần giáo lý viên duyệt); nhạc riêng Mùa Hè, Trung Thu; vật trang trí có viền sticker.
 - v4.7: sửa lỗi nhảy nền: thanh nút nằm trong dải cố định ở đáy (một hàng; đối kháng thêm hai hàng cho host); màn hình hẹp thì vuốt ngang thanh nút.
+- v4.8: thêm `kho.html` để tra cứu, sửa kho từ khóa và xuất `keywords.js`.

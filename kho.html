@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho từ khóa – Nói Theo Nhịp</title>
+<style>
+body{margin:0;background:#f1f0ec;color:#15233b;font:15px system-ui,sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:3px solid #15233b;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:20px;margin:0 8px 0 0}
+input,select,button,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #8a97ab;border-radius:8px;padding:6px 9px}
+button{cursor:pointer;border:2px solid #15233b;font-weight:600}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;padding:12px}
+article{background:#fff;border:1px solid #cfd6e1;border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}
+article.edited{border:2px solid #e08a00}
+.top{display:flex;gap:10px;align-items:center}.top img{width:72px;height:72px;object-fit:contain}
+label{display:grid;gap:2px;font-size:12px;color:#526176}label>*{font-size:14px;color:#15233b;min-width:0}
+small{color:#526176}
+</style></head><body>
+<header><h1>Kho từ khóa</h1>
+<input id="q" type="search" placeholder="Tìm từ, mã hoặc gợi ý" aria-label="Tìm">
+<select id="type" aria-label="Loại từ"></select><select id="tag" aria-label="Chủ đề"></select><select id="quiz" aria-label="Bộ đề"></select>
+<button id="save">Tải keywords.js</button><a href="index.html">Về trò chơi</a>
+<span id="info" role="status"></span></header>
+<main id="list"></main>
+<script src="data/keywords/keywords.js"></script><script src="data/quizzes.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const TYPES={'hanh-vi':'Hành vi','danh-tu':'Danh từ',khac:'Khác'};
+const TAGS={'giang-sinh':'Giáng Sinh',tet:'Tết','trung-thu':'Trung Thu',he:'Mùa Hè'};
+// tìm không dấu: gõ "den" ra ĐÈN
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const used={},edited=new Set();let dirty=false;
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function fill(id,first,entries){$(id).append(new Option(first,''),...entries.map(([v,n])=>new Option(n,v)))}
+fill('type','Mọi loại từ',Object.entries(TYPES));
+fill('tag','Mọi chủ đề',Object.entries(TAGS));
+fill('quiz','Mọi bộ đề',[...QUIZZES.map(q=>[q.folder,q.name]),['-','Chưa dùng']]);
+
+const cards=Object.entries(KEYWORDS).map(([id,w])=>{
+ const card=el('article');
+ const changed=()=>{dirty=true;edited.add(id);card.classList.add('edited');info()};
+ const field=(name,control,value,set)=>{control.value=value;control.oninput=()=>{set(control.value);changed()};return el('label',{},name,control)};
+ const lesson=i=>v=>{w.lesson=w.lesson||['','',''];w.lesson[i]=v};
+ const type=el('select',{},...Object.entries(TYPES).map(([v,n])=>new Option(n,v)));
+ const where=el('small');
+ card.append(
+  el('div',{className:'top'},el('img',{src:'data/keywords/img/'+w.image,alt:w.word,loading:'lazy'}),el('div',{},el('b',{textContent:id}),el('br'),where)),
+  field('Từ hiển thị',el('input'),w.word,v=>w.word=v.trim().toUpperCase()),
+  field('Loại từ',type,w.type||'khac',v=>w.type=v),
+  field('Chủ đề (mã, cách nhau bằng dấu phẩy)',el('input'),(w.tags||[]).join(', '),v=>w.tags=v.split(',').map(s=>s.trim()).filter(Boolean)),
+  field('Gợi ý',el('textarea',{rows:2}),w.lesson?.[1]||'',lesson(1)),
+  field('Điều rút ra',el('textarea',{rows:1}),w.lesson?.[2]||'',lesson(2)));
+ $('list').append(card);
+ return{id,w,card,where};
+});
+
+function info(n){
+ if(n!==undefined)info.n=n;
+ $('info').textContent=`${info.n}/${cards.length} từ`+(edited.size?`, đã sửa ${edited.size} từ (chưa lưu vào dự án)`:'');
+}
+function query(){
+ const q=plain($('q').value.trim()),type=$('type').value,tag=$('tag').value,quiz=$('quiz').value;let n=0;
+ for(const c of cards){
+  const u=used[c.id]||{};
+  const ok=(!q||plain([c.id,c.w.word,...(c.w.lesson||[])].join(' ')).includes(q))
+   &&(!type||(c.w.type||'khac')===type)&&(!tag||(c.w.tags||[]).includes(tag))
+   &&(!quiz||(quiz==='-'?!Object.keys(u).length:!!u[quiz]));
+  c.card.hidden=!ok;if(ok)n++;
+ }
+ info(n);
+}
+['q','type','tag','quiz'].forEach(i=>$(i).oninput=query);
+
+// đọc các file level để biết mỗi từ đang nằm ở đâu
+let data;window.LEVEL=d=>data=d;
+const load=src=>new Promise(ok=>{const s=el('script',{src});data=null;s.onload=()=>{s.remove();ok(data)};s.onerror=()=>{s.remove();ok(null)};document.head.append(s)});
+(async()=>{
+ for(const q of QUIZZES)for(let i=1;i<=6;i++){
+  const d=await load(`data/${q.folder}/level${i}.js`);if(!d)continue;
+  for(const id of Object.values(d.words||{}))((used[id]??={})[q.folder]??=new Set()).add(i===6?'Extra':'L'+i);
+ }
+ for(const c of cards)c.where.textContent=Object.entries(used[c.id]||{}).map(([f,l])=>`${QUIZZES.find(q=>q.folder===f).name}: ${[...l].join(', ')}`).join('; ')||'Chưa dùng trong đề nào';
+ query();
+})();
+
+// ghi lại đúng kiểu trình bày của keywords.js, mỗi từ một dòng
+const fmt=v=>Array.isArray(v)?`[${v.map(fmt).join(', ')}]`:v&&typeof v==='object'?`{${Object.entries(v).map(([k,x])=>`${JSON.stringify(k)}: ${fmt(x)}`).join(', ')}}`:JSON.stringify(v);
+const HEAD=`// Kho từ khóa: mã -> chữ, ảnh (trong thư mục img/), ngôn ngữ, chủ đề, bài suy ngẫm [câu hỏi, gợi ý, điều rút ra]
+// type: hanh-vi | danh-tu | khac (quyết định câu hỏi của Carlo)
+`;
+$('save').onclick=()=>{
+ if(Object.values(KEYWORDS).some(w=>!w.word))return alert('Có từ đang để trống. Hãy điền trước khi tải.');
+ const body=Object.entries(KEYWORDS).map(([id,w])=>` ${JSON.stringify(id)}:${fmt(w)}`).join(',\n');
+ const a=el('a',{href:URL.createObjectURL(new Blob([`${HEAD}window.KEYWORDS={\n${body}\n};\n`],{type:'text/javascript'})),download:'keywords.js'});
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);dirty=false;
+};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+query();
+</script></body></html>
