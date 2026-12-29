@@ -6,7 +6,7 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
 - `index.html`, `css/style.css`
 - `js/`: `app.js` (trò chơi), `data.js` (đọc đề), `timing.js` (nhịp 6 level), `music.js` (phát nhạc), `themes.js` (chủ đề),
   `lesson.js` (Góc suy ngẫm), `host.js` (đối kháng), `editor.js`, `zip.js`, `ui.js`
-- `js/music/`: mẫu âm và bản nhạc của `default`, `noel`, `tet`
+- `js/music/`: mẫu âm và bản nhạc của `default`, `noel`, `tet`, `he`, `thu`
 - `data/quizzes.js`, `data/quizN/level1.js … level6.js` (level6 là Extra)
 - `data/keywords/keywords.js` và `data/keywords/img/`
 - `img/carlo/` (linh vật), `img/theme/` (nền, trang trí)
@@ -25,8 +25,8 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
 - Quyền sử dụng ảnh nền, nhân vật trang trí và giọng đọc máy (piper: amy, lessac).
 
 ## Sẽ phát triển
-- Nhạc riêng cho Trung Thu, Mùa Hè (đang dùng nhạc mặc định); thêm lớp nhạc cụ theo level.
-- Bổ sung Hint và thay ảnh emoji tạm.
+- Thêm lớp nhạc cụ theo level.
+- Thay ảnh emoji tạm.
 - Chơi ngoại tuyến (cài như ứng dụng); đấu nhiều người có bảng xếp hạng; `/host` nhiều máy.
 
 ## Ghi chú cũ (đã thực hiện ở v4.0 – v4.2)
@@ -46,3 +46,4 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
 - v4.4: nền Tết và Trung Thu mới, đề Trung Thu; 2 nhân vật quay vào giữa, đổi theo level; tôn kính động; câu hỏi theo loại từ (type).
 - v4.5: game tự xếp nhạc theo nhịp (Mặc định, Giáng Sinh, Tết), đổi tốc độ không méo; bỏ audio/background.mp3.
   Linh vật dùng 5 đoạn hoạt hình mới trong img/carlo/: idle, talk, thinking, correct, sad.
+- v4.6: Hint cho mọi từ (cần giáo lý viên duyệt); nhạc riêng Mùa Hè, Trung Thu; vật trang trí có viền sticker.

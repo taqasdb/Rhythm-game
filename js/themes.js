@@ -3,8 +3,8 @@ const THEMES={
  '':{name:'Mặc định'},
  'giang-sinh':{name:'🎄 Giáng Sinh',music:'noel',bg:'#dbe8f7',photo:'noel-bg',dark:false,place:'bottom',pairs:[['noel4','noel3'],['noel2','noel5'],['noel1','noel3']],icons:['⭐','🔔','🎁','🎄'],sky:'#1f3a68',hill:'#eef4fb'},
  'tet':{name:'🧧 Tết',music:'tet',bg:'#fdeccd',photo:'tet-bg',dark:true,place:'bottom',pairs:[['tet-lan','tet-gai'],['tet-banh','tet-gai'],['tet-lan','tet-banh']],icons:['🌼','🌸','🧧','🏮'],sky:'#ffd9a0',hill:'#d9534f'},
- 'trung-thu':{name:'🏮 Trung Thu',bg:'#3a2150',photo:'thu-bg',dark:true,place:'mid',pairs:[['tho','lan-thu'],['hang','tien'],['lan-thu','hang']],icons:['🌕','🏮','🥮','🐇'],sky:'#3a2150',hill:'#c0453c'},
- 'he':{name:'🌞 Mùa Hè',bg:'#d9f2fb',icons:['🌞','🍦','🪁','🌊'],sky:'#8fd8ff',hill:'#f4d58d'}
+ 'trung-thu':{name:'🏮 Trung Thu',music:'thu',bg:'#3a2150',photo:'thu-bg',dark:true,place:'mid',pairs:[['tho','lan-thu'],['hang','tien'],['lan-thu','hang']],icons:['🌕','🏮','🥮','🐇'],sky:'#3a2150',hill:'#c0453c'},
+ 'he':{name:'🌞 Mùa Hè',music:'he',bg:'#d9f2fb',icons:['🌞','🍦','🪁','🌊'],sky:'#8fd8ff',hill:'#f4d58d'}
 };
 const art={};
 function pic(n){if(!art[n]){art[n]=new Image();art[n].onload=()=>resize();art[n].src=`img/theme/${n}.webp`}return art[n]}
