@@ -27,7 +27,7 @@ function applyTheme(){
  sc.querySelector('rect').setAttribute('fill',theme.sky||'#aee0ff');
  sc.querySelectorAll('path')[0].setAttribute('fill',theme.hill||'#9bd67a');
  sc.querySelectorAll('path')[4].setAttribute('fill',theme.hill||'#7cc463');
- resize();
+ au.preload();resize();
 }
 const chips=document.createElement('div');chips.id='chips';chips.className='row';
 $('cards').before(chips);

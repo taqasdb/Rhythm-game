@@ -18,8 +18,9 @@ talk.innerHTML=`<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="x
 <div class="dialog" id="dialog"><b class="name">Carlo</b><p id="say" aria-live="polite"></p><span id="more">▼</span></div>
 <small>Lời thoại do trò chơi soạn, không phải trích lời Thánh Carlo.</small>`;
 document.body.append(talk);
-const POSE={};for(const k of ['idle','talk','thinking','correct','sad']){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}
-const pose=k=>{const f=$('face');if(f.dataset.k!==k){f.dataset.k=k;f.src=POSE[k].src}};
+const POSE={};
+function loadCarlo(){for(const k of ['talk','thinking','correct','idle','sad'])if(!POSE[k]){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}}
+const pose=k=>{const f=$('face');if(f.dataset.k!==k){f.dataset.k=k;f.src=`img/carlo/${k}.webp`}};
 let full='',shown=0,mood='hello',tick=0,choices=[];
 function btn(label,fn,img){const b=document.createElement('button');if(img){const i=img.cloneNode();i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
 function view(say,m,...buttons){
@@ -39,6 +40,7 @@ setInterval(()=>{
 },55);
 $('dialog').onclick=()=>shown=full.length; // chạm để hiện hết câu
 function openTalk(levels){
+ loadCarlo();
  const map=new Map();
  for(const n of levels)for(const it of Object.values(data[n].items)){
   const e=map.get(it.label)||{...it,at:[]};e.at.push(LEVELS[n].n.replace('Level ','L'));map.set(it.label,e)}
@@ -69,7 +71,7 @@ $('lesson').checked=lessonOn;
 $('lesson').onchange=()=>{lessonOn=$('lesson').checked;try{localStorage.setItem('lesson',lessonOn?'1':'0')}catch(e){}};
 $('solo').addEventListener('click',()=>{try{$('lesson').checked=lessonOn=localStorage.getItem('lesson')!=='0'}catch(e){}});
 $('duel').addEventListener('click',()=>{$('lesson').checked=lessonOn=false}); // đối kháng mặc định tắt
-$('go').addEventListener('click',()=>{asked=null;played.clear();talk.hidden=true});
+$('go').addEventListener('click',()=>{if(lessonOn)loadCarlo();asked=null;played.clear();talk.hidden=true});
 $('next').addEventListener('click',()=>{asked=null;talk.hidden=true});
 $('home-btn').addEventListener('click',()=>{talk.hidden=true;played.clear()});
 setInterval(()=>{

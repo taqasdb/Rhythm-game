@@ -3,9 +3,18 @@
 function MusicPlayer(){
  let ac,master,shaper,pack,buffers={},live=new Set(),timer=null,list=[],next=0,t0=0,pos=0,rate=1,vol=1,playing=false;
  const self=this,now=()=>playing?pos+Math.max(0,ac.currentTime-t0)*rate:pos,end=()=>LEVELS[LEVELS.length-1].z;
- const name=()=>(typeof theme!=='undefined'&&window.MUSIC[theme.music])?theme.music:'default';
+ const name=()=>(typeof theme!=='undefined'&&theme.music)||'default';
+ const scripts={};
+ function fetchPack(n){ // chèn thẻ script khi cần, mở trực tiếp bằng file vẫn chạy
+  return scripts[n]||(scripts[n]=new Promise((ok,fail)=>{
+   const s=document.createElement('script');s.src=`js/music/${n}.js`;s.onload=ok;
+   s.onerror=()=>{delete scripts[n];s.remove();fail(new Error('Không tải được nhạc'))};document.head.append(s);
+  }));
+ }
+ this.preload=()=>{fetchPack(name()).catch(()=>{})};
  const decode=s=>ac.decodeAudioData(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
  async function load(n){
+  await fetchPack(n);
   if(!buffers[n])buffers[n]=Promise.all([Promise.all(MUSIC[n].s.map(decode)),Promise.all(MUSIC[n].lv.map(decode))]);
   return buffers[n];
  }
@@ -40,7 +49,7 @@ function MusicPlayer(){
  function halt(){clearInterval(timer);live.forEach(s=>{try{s.stop()}catch(e){}});live.clear()}
  let job=0;
  async function start(){
-  const id=++job;halt();await ready();const n=name(),s=MUSIC[n],[samples,levels]=await load(n);
+  const id=++job;halt();await ready();const n=name(),[samples,levels]=await load(n),s=MUSIC[n];
   if(id!==job||!playing)return;
   const k=s.k,g=s.gain;shaper.curve=Float32Array.from({length:2048},(_,i)=>Math.tanh(k*4*(i/1023.5-1))*g);
   master.gain.value=1;self.post.gain.value=vol;
