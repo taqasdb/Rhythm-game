@@ -73,7 +73,7 @@ function stickers(time,beat){
  }
  const m=95*U,pos=[[m,m],[W-m,m],[m,VH-m],[W-m,VH-m]],hit=beat===null?0:Math.max(0,1-(beat%1)*3);
  pos.forEach(([x,y],i)=>{g.save();g.translate(x,y);const s=U*(1+.07*hit);g.scale(s,s);
-  g.rotate(Math.sin(time*3+i*1.7)*.14);if(typeof theme!=='undefined'&&theme.icons){g.font='100px sans-serif';g.shadowColor='#0005';g.shadowBlur=8;g.fillText(theme.icons[i],0,0)}else STICKERS[i]();g.restore()});
+  g.rotate(Math.sin(time*3+i*1.7)*.14);if(typeof theme!=='undefined'&&theme.icons){g.font='100px sans-serif';g.shadowColor='#0005';g.shadowBlur=8;g.save();g.shadowColor='#fff';g.shadowBlur=0;for(let d=0;d<8;d++){g.shadowOffsetX=Math.cos(d*.785)*8*U;g.shadowOffsetY=Math.sin(d*.785)*8*U;g.fillText(theme.icons[i],0,0)}g.restore();g.fillText(theme.icons[i],0,0)}else STICKERS[i]();g.restore()});
 }
 function drawMascot(x,bottom,h,beat){
  if(!mascot.naturalWidth)return;
