@@ -18,12 +18,32 @@ talk.innerHTML=`<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="x
 <div class="dialog" id="dialog"><b class="name">Carlo</b><p id="say" aria-live="polite"></p><span id="more">▼</span></div>
 <small>Lời thoại do trò chơi soạn, không phải trích lời Thánh Carlo.</small>`;
 document.body.append(talk);
-const POSE={};for(const k of ['idle','talk','thinking','correct','sad']){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}
-const pose=k=>{const f=$('face');if(f.dataset.k!==k){f.dataset.k=k;f.src=POSE[k].src}};
+const POSE={};
+function loadCarlo(){for(const k of ['talk','thinking','correct','idle','sad'])if(!POSE[k]){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}}
+const pose=k=>{const f=$('face');if(f.dataset.k!==k){f.dataset.k=k;f.src=`img/carlo/${k}.webp`}};
 let full='',shown=0,mood='hello',tick=0,choices=[];
-function btn(label,fn,img){const b=document.createElement('button');if(img){const i=img.cloneNode();i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
+// dùng bản đã tách nền nếu có, không thì giữ ảnh gốc (đề cá nhân, từ mới)
+function sticker(i){
+ const src=i.getAttribute('src')||'';
+ if(src.startsWith('data/keywords/img/')){i.onerror=()=>{i.onerror=null;i.src=src};i.src=src.replace('/img/','/sticker/')}
+ return i;
+}
+function btn(label,fn,img){const b=document.createElement('button');if(img){const i=sticker(img.cloneNode());i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
+// Lưới thẻ chiếm trọn khung: chọn số cột cho thẻ to nhất mà không phải cuộn
+function fit(){
+ const box=$('picks'),n=box.querySelectorAll('.card').length;box.classList.toggle('grid',n>0);if(!n)return;
+ const W=box.clientWidth,H=box.clientHeight,g=Math.max(8,Math.min(18,W*.02));
+ let best=0,cols=1,high=0;
+ for(let c=1;c<=n;c++){
+  const r=Math.ceil(n/c),w=(W-g*(c+1)-6)/c,h=(H-g*(r+1)-6)/r,s=Math.min(w,h/1.12,230);
+  if(s>best||(c===n&&n<=3&&W>H&&s>=best)){best=s;cols=c;high=h}
+ }
+ const size=Math.max(78,Math.floor(best));
+ for(const [k,v] of Object.entries({'--cols':cols,'--cw':size+'px','--ch':Math.max(88,Math.floor(Math.min(high,size*1.18)))+'px','--g':g+'px','--fs':Math.max(12,Math.min(24,size*.13))+'px'}))box.style.setProperty(k,v);
+}
+addEventListener('resize',()=>{if(!talk.hidden)fit()});
 function view(say,m,...buttons){
- full=say;shown=0;tick=0;mood=m;choices=buttons;$('picks').replaceChildren();
+ full=say;shown=0;tick=0;mood=m;choices=buttons;$('picks').replaceChildren();fit();
  $('emote').textContent={ask:'❓',yes:'⭐',retry:'💡'}[m]||'';
  const actor=talk.querySelector('.actor');actor.className='actor';void actor.offsetWidth;actor.className='actor '+m;
 }
@@ -32,34 +52,34 @@ setInterval(()=>{
  const typing=shown<full.length;
  if(typing)shown=Math.min(full.length,shown+2);
  $('say').textContent=full.slice(0,shown);$('more').hidden=!typing;
- if(!typing&&choices.length){$('picks').replaceChildren(...choices);choices=[]}
+ if(!typing&&choices.length){$('picks').replaceChildren(...choices);choices=[];fit()}
  // mỗi biểu cảm là một đoạn hoạt hình ngắn
  const bad=mood==='ask'&&/“(táng|hút|tức)”/.test(full); // hành vi gây hại: Carlo buồn
  pose(bad?'sad':mood==='ask'?'thinking':mood==='yes'?'correct':typing?'talk':mood==='retry'?'correct':'idle');
 },55);
 $('dialog').onclick=()=>shown=full.length; // chạm để hiện hết câu
 function openTalk(levels){
+ loadCarlo();
  const map=new Map();
  for(const n of levels)for(const it of Object.values(data[n].items)){
   const e=map.get(it.label)||{...it,at:[]};e.at.push(LEVELS[n].n.replace('Level ','L'));map.set(it.label,e)}
  const items=[...map.values()],done=new Set(),MAX=3;
  const close=()=>{talk.hidden=true;talk.classList.remove('choose')};
- const end=()=>btn('Kết thúc',close);
+ const end=()=>{const b=btn('✕ Kết thúc',close);b.className='end';return b};
  function menu(){
   talk.classList.remove('choose');
   if(done.size>=Math.min(MAX,items.length))return view('Cảm ơn bạn đã trò chuyện với mình. Hẹn gặp lại nhé!','yes',end());
   view(levels.length>1?'Bạn đã đi hết chặng đường rồi! Trong cả bài, hình nào làm bạn nhớ nhất?':'Chào bạn! Lượt vừa rồi vui ghê. Hình nào làm bạn nhớ nhất?','hello',
-   ...items.map(it=>{const b=btn(it.label,()=>ask(it),it.img),t=document.createElement('small');t.textContent=done.has(it.label)?'⭐':it.at.join(' · ');b.append(t);b.disabled=done.has(it.label);return b}),end())
+   ...items.map(it=>{const b=btn(it.label,()=>ask(it),it.img),t=document.createElement('small');t.textContent=done.has(it.label)?'⭐':levels.length>1?it.at.join(' · '):'';b.append(t);b.disabled=done.has(it.label);return b}),end())
  }
  function ask(it){
   talk.classList.add('choose');done.add(it.label);
-  const l=it.lesson||Object.values(KEYWORDS).find(w=>w.word===it.label)?.lesson;
-  const big=()=>{const i=it.img.cloneNode();i.className='focus';return i};
+  const c=cardOf(it),l=c.lesson;
+  const big=()=>{const i=sticker(it.img.cloneNode());i.className='focus';return i};
   const back=()=>{const x=btn('↩ Quay lại',menu);x.className='corner left';return x};
-  const tools=[big(),back()];
-  if(l){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back()));h.className='corner right';tools.push(h)}
-  const type=Object.values(KEYWORDS).find(w=>w.word===it.label)?.type,x=it.label.toLowerCase();
-  view(type==='hanh-vi'?`Hành vi “${x}” có xứng đáng với nhân phẩm mà Chúa ban cho bạn không?`:type==='khac'?`“${x}” gợi cho bạn điều gì về Chúa?`:`Theo bạn, “${x}” có thể làm gì để vinh danh Chúa?`,'ask',...tools);
+  const tools=[big(),back(),end()];
+  if(l[1]||l[2]){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back(),end()));h.className='corner right';tools.push(h)}
+  view(l[0]||autoQuestion(it.label,c.type),'ask',...tools);
  }
  talk.hidden=false;menu();
 }
@@ -69,7 +89,7 @@ $('lesson').checked=lessonOn;
 $('lesson').onchange=()=>{lessonOn=$('lesson').checked;try{localStorage.setItem('lesson',lessonOn?'1':'0')}catch(e){}};
 $('solo').addEventListener('click',()=>{try{$('lesson').checked=lessonOn=localStorage.getItem('lesson')!=='0'}catch(e){}});
 $('duel').addEventListener('click',()=>{$('lesson').checked=lessonOn=false}); // đối kháng mặc định tắt
-$('go').addEventListener('click',()=>{asked=null;played.clear();talk.hidden=true});
+$('go').addEventListener('click',()=>{if(lessonOn)loadCarlo();asked=null;played.clear();talk.hidden=true});
 $('next').addEventListener('click',()=>{asked=null;talk.hidden=true});
 $('home-btn').addEventListener('click',()=>{talk.hidden=true;played.clear()});
 setInterval(()=>{

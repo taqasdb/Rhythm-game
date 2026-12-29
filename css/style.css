@@ -81,3 +81,95 @@ body.playing .idle{display:none}
 /* v4.3: màn chính thân thiện hơn khi có chủ đề */
 #home.themed .box{background:#fffdf8ee;border-radius:28px;padding:18px;box-shadow:0 10px 30px #0004;border:3px solid #fff}
 .card,.big{border-radius:18px;transition:transform .15s}.card:hover,.big:hover{transform:translateY(-3px)}
+
+/* v4.7: thanh nút nằm trong dải cố định ở đáy, hình không bị nhảy khi ẩn/hiện */
+:root{--row:56px;--host:92px;--band:calc(var(--row) + env(safe-area-inset-bottom,0px))}
+#band{position:fixed;left:0;bottom:0;width:0;height:var(--band);visibility:hidden}
+body.duel #band{height:calc(var(--band) + var(--host))}
+#bar,#host{box-sizing:border-box;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}
+#bar{height:var(--band);padding:0 8px env(safe-area-inset-bottom,0px)}
+#bar>*,#host>*{flex:none;white-space:nowrap}
+/* canh giữa mà vẫn cuộn được khi màn hình hẹp */
+#bar::before,#bar::after,#host::before,#host::after{content:"";margin:auto}
+#bar::before,#host::before{order:-2}
+#host{position:fixed;left:0;right:0;bottom:var(--band);height:var(--row);padding:0 8px;background:#fffd}
+/* đối kháng: hai hàng gọn, nút chấm điểm đứng trước */
+#host{height:var(--host);flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;overflow:hidden auto}
+#host::before,#host::after{display:none}
+#host>*{padding:5px 10px}#host input{width:96px}#host #tap{padding:5px 22px}
+#tap{order:-5}#wrong{order:-4}#pass{order:-3}#fail{order:-2}#undo{order:-1}
+#settings{position:fixed;left:0;right:0;bottom:var(--band);width:auto;box-sizing:border-box;padding:10px 8px;background:#fffe}
+body.duel #settings{bottom:calc(var(--band) + var(--host))}
+@media(max-width:600px){#bar{gap:4px}#bar select{max-width:112px}#go{order:-1}}
+
+/* v4.9: góc suy ngẫm chia vùng cố định: Carlo trái, hình chọn phải, ô chữ cao không đổi */
+#talk{--dlg:clamp(104px,26vh,170px);display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dlg) auto;row-gap:18px;column-gap:12px;overflow:hidden}
+#talk .stage{grid-area:1/1;min-height:0;height:100%}
+#picks{grid-area:1/2;width:100%;height:100%;min-height:0;max-height:none;overflow:auto;align-content:flex-start;align-content:safe center}
+#talk .dialog{grid-area:2/1/3/-1;justify-self:center;height:var(--dlg)}
+#talk .dialog p{height:100%;min-height:0;overflow:auto;font-size:clamp(16px,min(2.6vw,4.5vh),22px);line-height:1.35}
+#talk>small{grid-area:3/1/4/-1;justify-self:center}
+#talk.choose{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+#picks .corner,#picks .corner.left,#picks .corner.right{position:static}
+#picks .focus{height:min(38vh,220px);max-width:100%}
+.actor.ask,.actor.yes,.actor.retry{animation:tho 3s ease-in-out infinite}
+#emote{left:68%}
+/* màn hình dọc: Carlo trên, hình giữa, ô chữ dưới */
+@media(orientation:portrait){
+ #talk{--dlg:clamp(150px,24vh,200px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,4fr) minmax(0,5fr) var(--dlg) auto}
+ #talk .stage{grid-area:1/1}#picks{grid-area:2/1}#talk .dialog{grid-area:3/1}#talk>small{grid-area:4/1}
+}
+
+/* v4.12: cụm trò chuyện nằm giữa màn hình, thẻ kiểu sticker */
+#talk{--cw:clamp(92px,min(12vw,22vh),190px);--dlg:clamp(104px,16vh,150px);grid-template-columns:minmax(0,430px) minmax(0,760px);grid-template-rows:minmax(0,min(60vh,600px)) var(--dlg) auto;justify-content:center;align-content:center;padding-top:48px}
+#talk .dialog{width:100%;max-width:1202px}
+#talk .dialog p{font-size:clamp(16px,min(2vw,4.5vh),24px)}
+#picks{align-self:center;justify-self:center;width:auto;max-width:100%;height:auto;max-height:100%;box-sizing:border-box;gap:14px;padding:16px;border-radius:28px;background:#fff9;align-content:flex-start}
+#picks:empty{visibility:hidden}
+#picks button{border:4px solid #fff;box-shadow:0 0 0 1px #15233b22,0 6px 14px #0004}
+#picks button:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg)}
+#picks button:focus-visible{outline:3px solid #f57c00;outline-offset:2px}
+#picks .card{width:var(--cw);padding:8px;gap:4px;border-radius:22px;font-size:clamp(15px,calc(var(--cw)*.14),24px)}
+#picks .card img{width:62%;height:auto;aspect-ratio:1;object-fit:contain}
+#picks .card small:empty{display:none}
+/* nhiều từ (chơi cả bài): thẻ nhỏ lại, vùng thẻ tự cuộn */
+#picks button.end{position:fixed;top:10px;right:12px;z-index:3;border-radius:999px;padding:6px 16px;font-size:14px}
+#picks .focus{height:min(32vh,300px);border:6px solid #fff;border-radius:24px;background:#fff;box-shadow:0 8px 18px #0005;box-sizing:border-box}
+#talk>small{font-size:13px;background:#fff}
+/* màn hình đủ cao: 3–4 thẻ xếp 2×2 */
+@media(orientation:landscape) and (min-height:600px){
+}
+@media(orientation:portrait){
+ #talk{--cw:clamp(92px,28vw,170px);--dlg:clamp(150px,22vh,200px);grid-template-columns:minmax(0,760px);grid-template-rows:minmax(0,34vh) minmax(0,42vh) var(--dlg) auto}
+}
+@media(max-height:500px){#picks .focus{height:22vh}}
+@media(orientation:portrait){#picks .focus{height:18vh}}
+/* điện thoại ngang: nhường chỗ cho 4 thẻ một hàng */
+@media(orientation:landscape) and (max-height:500px){#talk{grid-template-columns:minmax(0,240px) minmax(0,600px)}}
+
+/* v4.13: thẻ sticker nổi */
+#talk{--cw:clamp(92px,min(13vw,25vh),230px)}
+#picks{background:#ffffff85;border:3px solid #ffffffd0;box-shadow:0 12px 30px #00000026;gap:18px;padding:22px}
+#picks:empty{visibility:hidden}
+#picks button.card{border:6px solid #fff;border-radius:20px;background:#fff;color:#4a2a12;font-weight:800;transform:rotate(-3deg);box-shadow:0 3px 0 #c9ad72,0 14px 20px -4px #0007;transition:transform .15s,box-shadow .15s}
+#picks button.card::after{content:"";position:absolute;inset:2px;border:3px solid #e6cb95;border-radius:13px;pointer-events:none}
+#picks button.card:nth-child(even){transform:rotate(3deg)}
+#picks button.card:hover:not(:disabled){transform:translateY(-6px) scale(1.04);box-shadow:0 3px 0 #c9ad72,0 24px 26px -6px #0007}
+#picks button.card img{width:74%;filter:drop-shadow(0 1px 1px #0006) drop-shadow(0 6px 5px #0004)}
+#picks img.focus{border:0;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 2px 2px #0007) drop-shadow(0 10px 10px #0006)}
+#picks button.end{background:linear-gradient(#ff7357,#dd3f2b);color:#fff;border:4px solid #fff;border-radius:16px;font-size:clamp(14px,2.4vh,22px);font-weight:800;padding:8px 20px;box-shadow:0 4px 0 #a32c1d,0 8px 14px #0005}
+@media(prefers-reduced-motion:reduce){#picks button.card{transition:none}}
+/* màn hình ngang: Carlo cố định cả mé trái, chân chạm đáy; hình và ô chữ ở mé phải */
+@media(orientation:landscape){
+ #talk{--dlg:clamp(104px,14vh,140px);grid-template-columns:38vw minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dlg) auto;justify-content:stretch;align-content:stretch;padding:56px 2vw 8px 0}
+ #talk .stage{grid-area:1/1/-1/2;align-self:end;height:calc(100% + 56px);max-height:80vh;margin-bottom:calc(-8px - env(safe-area-inset-bottom,0px))}
+ #picks{grid-area:1/2}
+ #talk .dialog{grid-area:2/2;max-width:1000px}
+ #talk>small{grid-area:3/2}
+ .actor img{width:100%;height:100%}
+}
+/* v4.9: lưới thẻ của góc suy ngẫm */
+#picks.grid{display:grid;justify-self:stretch;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;box-sizing:border-box;overflow:auto;grid-template-columns:repeat(var(--cols),var(--cw));grid-auto-rows:var(--ch);gap:var(--g);padding:var(--g);justify-content:safe center;align-content:safe center}
+#picks.grid button.card{width:100%;height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px;font-size:var(--fs);line-height:1.15}
+#picks.grid button.card img{width:80%;height:58%;aspect-ratio:auto;object-fit:contain}
+#picks.grid button.card small{font-size:.65em;line-height:1}

@@ -4,6 +4,7 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
 
 ## Cấu trúc
 - `index.html`, `css/style.css`
+- `kho.html`: tra cứu và sửa kho từ khóa
 - `js/`: `app.js` (trò chơi), `data.js` (đọc đề), `timing.js` (nhịp 6 level), `music.js` (phát nhạc), `themes.js` (chủ đề),
   `lesson.js` (Góc suy ngẫm), `host.js` (đối kháng), `editor.js`, `zip.js`, `ui.js`
 - `js/music/`: mẫu âm và bản nhạc của `default`, `noel`, `tet`, `he`, `thu`
@@ -16,6 +17,23 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
    (`word`, `image`, `type`: hanh-vi | danh-tu | khac, `lesson`: [hỏi, gợi ý, điều rút ra] nếu có). Mã không dấu, không trùng.
 2. Chép một thư mục `data/quizN`, sửa `words` và `rounds` trong các file `level*.js` (mỗi round 8 ô).
 3. Thêm một dòng vào `data/quizzes.js` (`folder`, `name`, `cover`, `theme`).
+
+## Kho từ khóa (kho.html)
+Mở `kho.html` (hoặc Quản lý đề → Kho từ khóa).
+- Tìm có dấu hoặc không dấu; lọc theo loại từ, chủ đề, bộ đề, từ chưa dùng.
+- Sửa chữ, loại, chủ đề, gợi ý, điều rút ra. Ô đã sửa có viền cam.
+- Bấm **Tải keywords.js**, chép đè vào `data/keywords/keywords.js` rồi đăng lại. Trang không tự ghi vào dự án; đóng trang khi chưa tải sẽ mất bản sửa.
+- Thêm từ mới hoặc đổi ảnh vẫn làm theo mục trên.
+
+## Kiểm tra tự động
+Chạy `node tools/check.js` để kiểm tra cú pháp và dữ liệu đề. GitHub Actions (`deploy.yml`) chạy bước này khi có pull request và trước mỗi lần đăng web.
+
+## Đăng lên GitHub Pages
+1. Một lần duy nhất: trên GitHub vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
+2. Push lên nhánh `main`. Theo dõi ở tab **Actions**; khi xong, địa chỉ web hiện ở bước deploy (thường là `https://<tên-tài-khoản>.github.io/<tên-repo>/`).
+3. Kiểm tra lỗi thì không đăng, bản web cũ được giữ nguyên.
+
+Nếu nhánh chính không tên `main`, sửa hai chỗ `main` trong `.github/workflows/deploy.yml`.
 
 ## Cần kiểm tra
 - iPhone và Android thật: nhạc, khớp nhịp ở các tốc độ, quay ngang.
@@ -47,3 +65,10 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
 - v4.5: game tự xếp nhạc theo nhịp (Mặc định, Giáng Sinh, Tết), đổi tốc độ không méo; bỏ audio/background.mp3.
   Linh vật dùng 5 đoạn hoạt hình mới trong img/carlo/: idle, talk, thinking, correct, sad.
 - v4.6: Hint cho mọi từ (cần giáo lý viên duyệt); nhạc riêng Mùa Hè, Trung Thu; vật trang trí có viền sticker.
+- v4.7: sửa lỗi nhảy nền: thanh nút nằm trong dải cố định ở đáy (một hàng; đối kháng thêm hai hàng cho host); màn hình hẹp thì vuốt ngang thanh nút.
+- v4.8: thêm `kho.html` để tra cứu, sửa kho từ khóa và xuất `keywords.js`.
+- v4.9: góc suy ngẫm không còn nhảy: Carlo cố định bên trái, hình chọn bên phải (màn hình dọc: trên, giữa, dưới), ô chữ cao cố định; bỏ hoạt ảnh nhảy và nghiêng.
+- v4.10: thay workflow Azure, Jekyll bằng kiểm tra dữ liệu; chỉ tải nhạc của chủ đề đang chọn, ảnh Carlo chỉ tải khi dùng góc suy ngẫm.
+- v4.11: tự đăng lên GitHub Pages sau khi kiểm tra đạt.
+- v4.12: góc suy ngẫm gom vào giữa màn hình, thẻ kiểu sticker lớn hơn trên nền mờ, nút Kết thúc ở góc trên phải, ô chữ thấp hơn, nhãn level chỉ hiện khi chơi cả bài.
+- v4.13: Carlo cố định ở mé trái, chạm đáy màn hình; thẻ sticker nghiêng, viền kép, bóng đổ; ảnh đã tách nền ở data/keywords/sticker (tạo lại bằng python3 tools/sticker.py sau khi thêm hay đổi ảnh).
