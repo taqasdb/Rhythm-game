@@ -2,6 +2,8 @@
 
 Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau khi bấm nút.
 
+PAGE: https://taqasdb.github.io/Rhythm-game/
+
 ## Cấu trúc
 - `index.html`, `css/style.css`
 - `kho.html`: tra cứu và sửa kho từ khóa
