@@ -26,7 +26,14 @@ Mở `kho.html` (hoặc Quản lý đề → Kho từ khóa).
 - Thêm từ mới hoặc đổi ảnh vẫn làm theo mục trên.
 
 ## Kiểm tra tự động
-Chạy `node tools/check.js` để kiểm tra cú pháp và dữ liệu đề. GitHub Actions (`check.yml`) tự chạy khi push lên `main` và khi có pull request; không tự triển khai web.
+Chạy `node tools/check.js` để kiểm tra cú pháp và dữ liệu đề. GitHub Actions (`deploy.yml`) chạy bước này khi có pull request và trước mỗi lần đăng web.
+
+## Đăng lên GitHub Pages
+1. Một lần duy nhất: trên GitHub vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
+2. Push lên nhánh `main`. Theo dõi ở tab **Actions**; khi xong, địa chỉ web hiện ở bước deploy (thường là `https://<tên-tài-khoản>.github.io/<tên-repo>/`).
+3. Kiểm tra lỗi thì không đăng, bản web cũ được giữ nguyên.
+
+Nếu nhánh chính không tên `main`, sửa hai chỗ `main` trong `.github/workflows/deploy.yml`.
 
 ## Cần kiểm tra
 - iPhone và Android thật: nhạc, khớp nhịp ở các tốc độ, quay ngang.
@@ -62,3 +69,4 @@ Chạy `node tools/check.js` để kiểm tra cú pháp và dữ liệu đề. G
 - v4.8: thêm `kho.html` để tra cứu, sửa kho từ khóa và xuất `keywords.js`.
 - v4.9: góc suy ngẫm không còn nhảy: Carlo cố định bên trái, hình chọn bên phải (màn hình dọc: trên, giữa, dưới), ô chữ cao cố định; bỏ hoạt ảnh nhảy và nghiêng.
 - v4.10: thay workflow Azure, Jekyll bằng kiểm tra dữ liệu; chỉ tải nhạc của chủ đề đang chọn, ảnh Carlo chỉ tải khi dùng góc suy ngẫm.
+- v4.11: tự đăng lên GitHub Pages sau khi kiểm tra đạt.
