@@ -46,20 +46,20 @@ function openTalk(levels){
   const e=map.get(it.label)||{...it,at:[]};e.at.push(LEVELS[n].n.replace('Level ','L'));map.set(it.label,e)}
  const items=[...map.values()],done=new Set(),MAX=3;
  const close=()=>{talk.hidden=true;talk.classList.remove('choose')};
- const end=()=>btn('Kết thúc',close);
+ const end=()=>{const b=btn('✕ Kết thúc',close);b.className='end';return b};
  function menu(){
   talk.classList.remove('choose');
   if(done.size>=Math.min(MAX,items.length))return view('Cảm ơn bạn đã trò chuyện với mình. Hẹn gặp lại nhé!','yes',end());
   view(levels.length>1?'Bạn đã đi hết chặng đường rồi! Trong cả bài, hình nào làm bạn nhớ nhất?':'Chào bạn! Lượt vừa rồi vui ghê. Hình nào làm bạn nhớ nhất?','hello',
-   ...items.map(it=>{const b=btn(it.label,()=>ask(it),it.img),t=document.createElement('small');t.textContent=done.has(it.label)?'⭐':it.at.join(' · ');b.append(t);b.disabled=done.has(it.label);return b}),end())
+   ...items.map(it=>{const b=btn(it.label,()=>ask(it),it.img),t=document.createElement('small');t.textContent=done.has(it.label)?'⭐':levels.length>1?it.at.join(' · '):'';b.append(t);b.disabled=done.has(it.label);return b}),end())
  }
  function ask(it){
   talk.classList.add('choose');done.add(it.label);
   const l=it.lesson||Object.values(KEYWORDS).find(w=>w.word===it.label)?.lesson;
   const big=()=>{const i=it.img.cloneNode();i.className='focus';return i};
   const back=()=>{const x=btn('↩ Quay lại',menu);x.className='corner left';return x};
-  const tools=[big(),back()];
-  if(l){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back()));h.className='corner right';tools.push(h)}
+  const tools=[big(),back(),end()];
+  if(l){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back(),end()));h.className='corner right';tools.push(h)}
   const type=Object.values(KEYWORDS).find(w=>w.word===it.label)?.type,x=it.label.toLowerCase();
   view(type==='hanh-vi'?`Hành vi “${x}” có xứng đáng với nhân phẩm mà Chúa ban cho bạn không?`:type==='khac'?`“${x}” gợi cho bạn điều gì về Chúa?`:`Theo bạn, “${x}” có thể làm gì để vinh danh Chúa?`,'ask',...tools);
  }

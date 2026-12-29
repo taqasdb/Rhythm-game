@@ -70,3 +70,4 @@ Nếu nhánh chính không tên `main`, sửa hai chỗ `main` trong `.github/wo
 - v4.9: góc suy ngẫm không còn nhảy: Carlo cố định bên trái, hình chọn bên phải (màn hình dọc: trên, giữa, dưới), ô chữ cao cố định; bỏ hoạt ảnh nhảy và nghiêng.
 - v4.10: thay workflow Azure, Jekyll bằng kiểm tra dữ liệu; chỉ tải nhạc của chủ đề đang chọn, ảnh Carlo chỉ tải khi dùng góc suy ngẫm.
 - v4.11: tự đăng lên GitHub Pages sau khi kiểm tra đạt.
+- v4.12: góc suy ngẫm gom vào giữa màn hình, thẻ kiểu sticker lớn hơn trên nền mờ, nút Kết thúc ở góc trên phải, ô chữ thấp hơn, nhãn level chỉ hiện khi chơi cả bài.
