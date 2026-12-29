@@ -22,7 +22,13 @@ const POSE={};
 function loadCarlo(){for(const k of ['talk','thinking','correct','idle','sad'])if(!POSE[k]){POSE[k]=new Image();POSE[k].src=`img/carlo/${k}.webp`}}
 const pose=k=>{const f=$('face');if(f.dataset.k!==k){f.dataset.k=k;f.src=`img/carlo/${k}.webp`}};
 let full='',shown=0,mood='hello',tick=0,choices=[];
-function btn(label,fn,img){const b=document.createElement('button');if(img){const i=img.cloneNode();i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
+// dùng bản đã tách nền nếu có, không thì giữ ảnh gốc (đề cá nhân, từ mới)
+function sticker(i){
+ const src=i.getAttribute('src')||'';
+ if(src.startsWith('data/keywords/img/')){i.onerror=()=>{i.onerror=null;i.src=src};i.src=src.replace('/img/','/sticker/')}
+ return i;
+}
+function btn(label,fn,img){const b=document.createElement('button');if(img){const i=sticker(img.cloneNode());i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
 function view(say,m,...buttons){
  full=say;shown=0;tick=0;mood=m;choices=buttons;$('picks').replaceChildren();
  $('emote').textContent={ask:'❓',yes:'⭐',retry:'💡'}[m]||'';
@@ -56,7 +62,7 @@ function openTalk(levels){
  function ask(it){
   talk.classList.add('choose');done.add(it.label);
   const l=it.lesson||Object.values(KEYWORDS).find(w=>w.word===it.label)?.lesson;
-  const big=()=>{const i=it.img.cloneNode();i.className='focus';return i};
+  const big=()=>{const i=sticker(it.img.cloneNode());i.className='focus';return i};
   const back=()=>{const x=btn('↩ Quay lại',menu);x.className='corner left';return x};
   const tools=[big(),back(),end()];
   if(l){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back(),end()));h.className='corner right';tools.push(h)}
