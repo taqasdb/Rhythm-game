@@ -101,3 +101,21 @@ body.duel #band{height:calc(var(--band) + var(--host))}
 #settings{position:fixed;left:0;right:0;bottom:var(--band);width:auto;box-sizing:border-box;padding:10px 8px;background:#fffe}
 body.duel #settings{bottom:calc(var(--band) + var(--host))}
 @media(max-width:600px){#bar{gap:4px}#bar select{max-width:112px}#go{order:-1}}
+
+/* v4.9: góc suy ngẫm chia vùng cố định: Carlo trái, hình chọn phải, ô chữ cao không đổi */
+#talk{--dlg:clamp(104px,26vh,170px);display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dlg) auto;row-gap:18px;column-gap:12px;overflow:hidden}
+#talk .stage{grid-area:1/1;min-height:0;height:100%}
+#picks{grid-area:1/2;width:100%;height:100%;min-height:0;max-height:none;overflow:auto;align-content:flex-start;align-content:safe center}
+#talk .dialog{grid-area:2/1/3/-1;justify-self:center;height:var(--dlg)}
+#talk .dialog p{height:100%;min-height:0;overflow:auto;font-size:clamp(16px,min(2.6vw,4.5vh),22px);line-height:1.35}
+#talk>small{grid-area:3/1/4/-1;justify-self:center}
+#talk.choose{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+#picks .corner,#picks .corner.left,#picks .corner.right{position:static}
+#picks .focus{height:min(38vh,220px);max-width:100%}
+.actor.ask,.actor.yes,.actor.retry{animation:tho 3s ease-in-out infinite}
+#emote{left:68%}
+/* màn hình dọc: Carlo trên, hình giữa, ô chữ dưới */
+@media(orientation:portrait){
+ #talk{--dlg:clamp(150px,24vh,200px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,4fr) minmax(0,5fr) var(--dlg) auto}
+ #talk .stage{grid-area:1/1}#picks{grid-area:2/1}#talk .dialog{grid-area:3/1}#talk>small{grid-area:4/1}
+}

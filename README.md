@@ -57,3 +57,4 @@ Mở `kho.html` (hoặc Quản lý đề → Kho từ khóa).
 - v4.6: Hint cho mọi từ (cần giáo lý viên duyệt); nhạc riêng Mùa Hè, Trung Thu; vật trang trí có viền sticker.
 - v4.7: sửa lỗi nhảy nền: thanh nút nằm trong dải cố định ở đáy (một hàng; đối kháng thêm hai hàng cho host); màn hình hẹp thì vuốt ngang thanh nút.
 - v4.8: thêm `kho.html` để tra cứu, sửa kho từ khóa và xuất `keywords.js`.
+- v4.9: góc suy ngẫm không còn nhảy: Carlo cố định bên trái, hình chọn bên phải (màn hình dọc: trên, giữa, dưới), ô chữ cao cố định; bỏ hoạt ảnh nhảy và nghiêng.
