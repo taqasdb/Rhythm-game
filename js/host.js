@@ -32,7 +32,7 @@ function tap(now=au.currentTime){
  const err=(t-id)*lv.b/au.playbackRate; // giây thực, không phụ thuộc tốc độ
  if(measuring){measuring.push(err);return board(`Đo: ${measuring.length} lần chạm`)}
  if(id in turn.cells)return; // mỗi ô chỉ tính lần chạm đầu
- const e=Math.abs(err),pt=e<.08?100:e<=.14?60:0;
+ const e=Math.abs(err),cell=lv.b/au.playbackRate,pt=e<Math.min(.08,cell*.25)?100:e<=Math.min(.14,cell*.45)?60:0; // khung chấm co theo tốc độ
  turn.cells[id]=pt;lastCell=id;note={s:pt===100?'Chuẩn':pt?'Được':'Trượt',c:pt===100?'#0a9d3c':pt?'#e08a00':'#d11',at:performance.now()};board();
 }
 function pct(){ // tính trên các ô đã trôi qua

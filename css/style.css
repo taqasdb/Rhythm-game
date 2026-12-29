@@ -133,13 +133,11 @@ body.duel #settings{bottom:calc(var(--band) + var(--host))}
 #picks .card img{width:62%;height:auto;aspect-ratio:1;object-fit:contain}
 #picks .card small:empty{display:none}
 /* nhiều từ (chơi cả bài): thẻ nhỏ lại, vùng thẻ tự cuộn */
-#picks:has(.card:nth-child(9)){--cw:clamp(84px,min(8vw,15vh),120px);gap:10px}
 #picks button.end{position:fixed;top:10px;right:12px;z-index:3;border-radius:999px;padding:6px 16px;font-size:14px}
 #picks .focus{height:min(32vh,300px);border:6px solid #fff;border-radius:24px;background:#fff;box-shadow:0 8px 18px #0005;box-sizing:border-box}
 #talk>small{font-size:13px;background:#fff}
 /* màn hình đủ cao: 3–4 thẻ xếp 2×2 */
 @media(orientation:landscape) and (min-height:600px){
- #picks:has(.card):not(:has(.card:nth-child(5))){max-width:calc(var(--cw)*2 + 50px)}
 }
 @media(orientation:portrait){
  #talk{--cw:clamp(92px,28vw,170px);--dlg:clamp(150px,22vh,200px);grid-template-columns:minmax(0,760px);grid-template-rows:minmax(0,34vh) minmax(0,42vh) var(--dlg) auto}
@@ -170,3 +168,8 @@ body.duel #settings{bottom:calc(var(--band) + var(--host))}
  #talk>small{grid-area:3/2}
  .actor img{width:100%;height:100%}
 }
+/* v4.9: lưới thẻ của góc suy ngẫm */
+#picks.grid{display:grid;justify-self:stretch;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;box-sizing:border-box;overflow:auto;grid-template-columns:repeat(var(--cols),var(--cw));grid-auto-rows:var(--ch);gap:var(--g);padding:var(--g);justify-content:safe center;align-content:safe center}
+#picks.grid button.card{width:100%;height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px;font-size:var(--fs);line-height:1.15}
+#picks.grid button.card img{width:80%;height:58%;aspect-ratio:auto;object-fit:contain}
+#picks.grid button.card small{font-size:.65em;line-height:1}

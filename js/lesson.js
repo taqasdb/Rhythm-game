@@ -29,8 +29,21 @@ function sticker(i){
  return i;
 }
 function btn(label,fn,img){const b=document.createElement('button');if(img){const i=sticker(img.cloneNode());i.alt='';b.className='card';b.append(i)}b.append(label);b.onclick=fn;return b}
+// Lưới thẻ chiếm trọn khung: chọn số cột cho thẻ to nhất mà không phải cuộn
+function fit(){
+ const box=$('picks'),n=box.querySelectorAll('.card').length;box.classList.toggle('grid',n>0);if(!n)return;
+ const W=box.clientWidth,H=box.clientHeight,g=Math.max(8,Math.min(18,W*.02));
+ let best=0,cols=1,high=0;
+ for(let c=1;c<=n;c++){
+  const r=Math.ceil(n/c),w=(W-g*(c+1)-6)/c,h=(H-g*(r+1)-6)/r,s=Math.min(w,h/1.12,230);
+  if(s>best||(c===n&&n<=3&&W>H&&s>=best)){best=s;cols=c;high=h}
+ }
+ const size=Math.max(78,Math.floor(best));
+ for(const [k,v] of Object.entries({'--cols':cols,'--cw':size+'px','--ch':Math.max(88,Math.floor(Math.min(high,size*1.18)))+'px','--g':g+'px','--fs':Math.max(12,Math.min(24,size*.13))+'px'}))box.style.setProperty(k,v);
+}
+addEventListener('resize',()=>{if(!talk.hidden)fit()});
 function view(say,m,...buttons){
- full=say;shown=0;tick=0;mood=m;choices=buttons;$('picks').replaceChildren();
+ full=say;shown=0;tick=0;mood=m;choices=buttons;$('picks').replaceChildren();fit();
  $('emote').textContent={ask:'❓',yes:'⭐',retry:'💡'}[m]||'';
  const actor=talk.querySelector('.actor');actor.className='actor';void actor.offsetWidth;actor.className='actor '+m;
 }
@@ -39,7 +52,7 @@ setInterval(()=>{
  const typing=shown<full.length;
  if(typing)shown=Math.min(full.length,shown+2);
  $('say').textContent=full.slice(0,shown);$('more').hidden=!typing;
- if(!typing&&choices.length){$('picks').replaceChildren(...choices);choices=[]}
+ if(!typing&&choices.length){$('picks').replaceChildren(...choices);choices=[];fit()}
  // mỗi biểu cảm là một đoạn hoạt hình ngắn
  const bad=mood==='ask'&&/“(táng|hút|tức)”/.test(full); // hành vi gây hại: Carlo buồn
  pose(bad?'sad':mood==='ask'?'thinking':mood==='yes'?'correct':typing?'talk':mood==='retry'?'correct':'idle');
@@ -61,13 +74,12 @@ function openTalk(levels){
  }
  function ask(it){
   talk.classList.add('choose');done.add(it.label);
-  const l=it.lesson||Object.values(KEYWORDS).find(w=>w.word===it.label)?.lesson;
+  const c=cardOf(it),l=c.lesson;
   const big=()=>{const i=sticker(it.img.cloneNode());i.className='focus';return i};
   const back=()=>{const x=btn('↩ Quay lại',menu);x.className='corner left';return x};
   const tools=[big(),back(),end()];
-  if(l){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back(),end()));h.className='corner right';tools.push(h)}
-  const type=Object.values(KEYWORDS).find(w=>w.word===it.label)?.type,x=it.label.toLowerCase();
-  view(type==='hanh-vi'?`Hành vi “${x}” có xứng đáng với nhân phẩm mà Chúa ban cho bạn không?`:type==='khac'?`“${x}” gợi cho bạn điều gì về Chúa?`:`Theo bạn, “${x}” có thể làm gì để vinh danh Chúa?`,'ask',...tools);
+  if(l[1]||l[2]){const h=btn('💡 Hint',()=>view(`Đây là một gợi ý, bạn có thể nghĩ ra cách hay hơn: ${l[1]}. ${l[2]}`,'retry',big(),back(),end()));h.className='corner right';tools.push(h)}
+  view(l[0]||autoQuestion(it.label,c.type),'ask',...tools);
  }
  talk.hidden=false;menu();
 }

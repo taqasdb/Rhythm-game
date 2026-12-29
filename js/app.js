@@ -3,7 +3,7 @@ let data=null,to=0,playing=false,last=0;
 QUIZZES.forEach(q=>$('quiz').add(new Option(q.name,q.folder)));
 $('sec').add(new Option('Cả bài',-1));LEVELS.forEach((x,i)=>$('sec').add(new Option(x.n,i)));
 try{$('off').value=localStorage.getItem('off')||0;$('speed').value=localStorage.getItem('rhythm.speed')||'1'}catch(e){}
-function setSpeed(v){const n=Math.max(.75,Math.min(1.3,+v||1));au.playbackRate=n;$('speed').value=[...$('speed').options].find(o=>+o.value===n)?.value??'1';try{localStorage.setItem('rhythm.speed',$('speed').value)}catch(e){}}
+function setSpeed(v){const o=[...$('speed').options].reduce((a,b)=>Math.abs(b.value-(+v||1))<Math.abs(a.value-(+v||1))?b:a);au.playbackRate=+o.value;$('speed').value=o.value;try{localStorage.setItem('rhythm.speed',$('speed').value)}catch(e){}}
 $('speed').onchange=()=>setSpeed($('speed').value);setSpeed($('speed').value);
 const show=()=>$('ov').textContent=$('off').value;show();
 $('off').oninput=()=>{show();try{localStorage.setItem('off',$('off').value)}catch(e){}};

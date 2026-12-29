@@ -17,26 +17,30 @@ small{color:#526176}
 <header><h1>Kho từ khóa</h1>
 <input id="q" type="search" placeholder="Tìm từ, mã hoặc gợi ý" aria-label="Tìm">
 <select id="type" aria-label="Loại từ"></select><select id="tag" aria-label="Chủ đề"></select><select id="quiz" aria-label="Bộ đề"></select>
-<button id="save">Tải keywords.js</button><a href="index.html">Về trò chơi</a>
+<select id="st" aria-label="Duyệt"></select><button id="add">+ Thêm từ</button><button id="imp">Nhập ZIP</button><input id="file" type="file" accept=".zip" hidden><button id="save">Tải keywords.js</button><button id="pack">Tải gói kho</button><a href="index.html">Về trò chơi</a>
 <span id="info" role="status"></span></header>
 <main id="list"></main>
-<script src="data/keywords/keywords.js"></script><script src="data/quizzes.js"></script>
+<script src="js/common.js"></script><script src="js/zip.js"></script><script src="data/keywords/keywords.js"></script><script src="data/quizzes.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const TYPES={'hanh-vi':'Hành vi','danh-tu':'Danh từ',khac:'Khác'};
 const TAGS={'giang-sinh':'Giáng Sinh',tet:'Tết','trung-thu':'Trung Thu',he:'Mùa Hè'};
 // tìm không dấu: gõ "den" ra ĐÈN
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
-const used={},edited=new Set();let dirty=false;
+const used={},edited=new Set(),images={};let dirty=false;
 function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 function fill(id,first,entries){$(id).append(new Option(first,''),...entries.map(([v,n])=>new Option(n,v)))}
 fill('type','Mọi loại từ',Object.entries(TYPES));
 fill('tag','Mọi chủ đề',Object.entries(TAGS));
+fill('st','Mọi trạng thái',Object.entries(STATUS));
 fill('quiz','Mọi bộ đề',[...QUIZZES.map(q=>[q.folder,q.name]),['-','Chưa dùng']]);
 
-const cards=Object.entries(KEYWORDS).map(([id,w])=>{
+function makeCard(id,w){
  const card=el('article');
- const changed=()=>{dirty=true;edited.add(id);card.classList.add('edited');info()};
+ const status=el('select',{},...Object.entries(STATUS).map(([v,n])=>new Option(n,v))),ask=el('small');
+ const show=()=>{status.value=w.status||'chua';ask.textContent='Carlo hỏi: '+(w.lesson?.[0]||autoQuestion(w.word,w.type||'khac'))};
+ const changed=keep=>{dirty=true;edited.add(id);card.classList.add('edited');if(keep!==true)w.status='chua';show();info()};
+ status.onchange=()=>{w.status=status.value;changed(true)};
  const field=(name,control,value,set)=>{control.value=value;control.oninput=()=>{set(control.value);changed()};return el('label',{},name,control)};
  const lesson=i=>v=>{w.lesson=w.lesson||['','',''];w.lesson[i]=v};
  const type=el('select',{},...Object.entries(TYPES).map(([v,n])=>new Option(n,v)));
@@ -46,28 +50,37 @@ const cards=Object.entries(KEYWORDS).map(([id,w])=>{
   field('Từ hiển thị',el('input'),w.word,v=>w.word=v.trim().toUpperCase()),
   field('Loại từ',type,w.type||'khac',v=>w.type=v),
   field('Chủ đề (mã, cách nhau bằng dấu phẩy)',el('input'),(w.tags||[]).join(', '),v=>w.tags=v.split(',').map(s=>s.trim()).filter(Boolean)),
+  field('Câu hỏi (trống = câu mẫu)',el('textarea',{rows:2}),w.lesson?.[0]||'',lesson(0)),
   field('Gợi ý',el('textarea',{rows:2}),w.lesson?.[1]||'',lesson(1)),
-  field('Điều rút ra',el('textarea',{rows:1}),w.lesson?.[2]||'',lesson(2)));
- $('list').append(card);
+  field('Điều rút ra',el('textarea',{rows:1}),w.lesson?.[2]||'',lesson(2)),
+  ask,el('label',{},'Trạng thái duyệt',status));
+ const note=el('input',{value:w.note||'',placeholder:'Ghi chú người duyệt'});note.oninput=()=>{w.note=note.value;changed(true)};
+ const pic=card.querySelector('img'),file=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp'});
+ file.onchange=async()=>{const f=file.files[0];if(!f)return;setImage(w,id,new Uint8Array(await f.arrayBuffer()),f.name);pic.src=URL.createObjectURL(f);changed()};
+ card.append(note,el('label',{},'Đổi ảnh',file));
+ if(images[w.image])pic.src=URL.createObjectURL(new Blob([images[w.image]]));
+ show();$('list').prepend(card);
  return{id,w,card,where};
-});
+}
+function setImage(w,id,bytes,name){w.image=id+'.'+name.split('.').pop().toLowerCase();images[w.image]=bytes}
+const cards=Object.entries(KEYWORDS).reverse().map(([id,w])=>makeCard(id,w)).reverse();
 
 function info(n){
  if(n!==undefined)info.n=n;
- $('info').textContent=`${info.n}/${cards.length} từ`+(edited.size?`, đã sửa ${edited.size} từ (chưa lưu vào dự án)`:'');
+ $('info').textContent=`${info.n}/${cards.length} từ, đã duyệt ${cards.filter(c=>c.w.status==='duyet').length}`+(edited.size?`, đã sửa ${edited.size} từ (chưa lưu vào dự án)`:'');
 }
 function query(){
- const q=plain($('q').value.trim()),type=$('type').value,tag=$('tag').value,quiz=$('quiz').value;let n=0;
+ const q=plain($('q').value.trim()),type=$('type').value,tag=$('tag').value,quiz=$('quiz').value,st=$('st').value;let n=0;
  for(const c of cards){
   const u=used[c.id]||{};
   const ok=(!q||plain([c.id,c.w.word,...(c.w.lesson||[])].join(' ')).includes(q))
-   &&(!type||(c.w.type||'khac')===type)&&(!tag||(c.w.tags||[]).includes(tag))
+   &&(!st||(c.w.status||'chua')===st)&&(!type||(c.w.type||'khac')===type)&&(!tag||(c.w.tags||[]).includes(tag))
    &&(!quiz||(quiz==='-'?!Object.keys(u).length:!!u[quiz]));
   c.card.hidden=!ok;if(ok)n++;
  }
  info(n);
 }
-['q','type','tag','quiz'].forEach(i=>$(i).oninput=query);
+['q','type','tag','quiz','st'].forEach(i=>$(i).oninput=query);
 
 // đọc các file level để biết mỗi từ đang nằm ở đâu
 let data;window.LEVEL=d=>data=d;
@@ -86,12 +99,45 @@ const fmt=v=>Array.isArray(v)?`[${v.map(fmt).join(', ')}]`:v&&typeof v==='object
 const HEAD=`// Kho từ khóa: mã -> chữ, ảnh (trong thư mục img/), ngôn ngữ, chủ đề, bài suy ngẫm [câu hỏi, gợi ý, điều rút ra]
 // type: hanh-vi | danh-tu | khac (quyết định câu hỏi của Carlo)
 `;
-$('save').onclick=()=>{
- if(Object.values(KEYWORDS).some(w=>!w.word))return alert('Có từ đang để trống. Hãy điền trước khi tải.');
+const source=()=>{
  const body=Object.entries(KEYWORDS).map(([id,w])=>` ${JSON.stringify(id)}:${fmt(w)}`).join(',\n');
- const a=el('a',{href:URL.createObjectURL(new Blob([`${HEAD}window.KEYWORDS={\n${body}\n};\n`],{type:'text/javascript'})),download:'keywords.js'});
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);dirty=false;
+ return `${HEAD}window.KEYWORDS={\n${body}\n};\n`;
 };
+function download(blob,name){
+ if(Object.values(KEYWORDS).some(w=>!w.word||!w.image))return alert('Có từ thiếu chữ hoặc ảnh.');
+ const a=el('a',{href:URL.createObjectURL(blob),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);dirty=false;
+}
+$('save').onclick=()=>{if(Object.keys(images).length)return alert('Có ảnh mới: hãy dùng “Tải gói kho”.');download(new Blob([source()]),'keywords.js')};
+$('pack').onclick=()=>download(ZipKit.make({'data/keywords/keywords.js':source(),...Object.fromEntries(Object.entries(images).map(([f,b])=>['data/keywords/img/'+f,b]))}),`kho_${VERSION}.zip`);
+function addWord(word,wanted){
+ let base=(wanted||plain(word)).replace(/[^a-z0-9]+/g,'-')||'tu',id=base,n=2;while(KEYWORDS[id])id=base+'-'+n++;
+ const w=KEYWORDS[id]={word,image:'',lang:'vi',tags:[],type:'khac',lesson:['','',''],status:'chua'};return[id,w];
+}
+function insert(id,w){cards.push(makeCard(id,w));edited.add(id);dirty=true}
+$('add').onclick=()=>{const word=(prompt('Từ mới:')||'').trim().toUpperCase();if(!word)return;
+ if(findKw({label:word})[1])return alert('Từ này đã có trong kho.');
+ insert(...addWord(word));query();cards.at(-1).card.scrollIntoView({block:'center'})};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ try{
+  const files=await ZipKit.read($('file').files[0]),m=JSON.parse(ZipKit.decode(files['manifest.json'])),seen=new Set();
+  for(const l of m.levels)for(const it of Object.values(l.items)){
+   const word=(it.label||'').trim().toUpperCase();if(!word||seen.has(word))continue;seen.add(word);
+   let[id,w]=findKw({id:it.id,label:word});const fresh=!w;if(fresh)[id,w]=addWord(word,it.id);
+   let changed=fresh;
+   const take=(old,v,name)=>{if(!v||v===old)return old;if(!fresh&&old&&!confirm(`${word} – ${name}\n\nKho: ${old}\n\nZIP: ${v}\n\nOK = dùng ZIP`))return old;changed=true;return v};
+   w.type=take(fresh?'':w.type,it.type,'Loại từ')||'khac';
+   w.lesson=['Câu hỏi','Gợi ý','Điều rút ra'].map((n,i)=>take(w.lesson?.[i]||'',it.lesson?.[i],n));
+   if(fresh&&files[it.image]){w.tags=it.tags||[];setImage(w,id,files[it.image],it.image)}
+   if(!changed)continue;w.status='chua';
+   const old=cards.findIndex(c=>c.id===id);if(old>=0){cards[old].card.remove();cards.splice(old,1)}
+   insert(id,w);
+  }
+  query();
+ }catch(e){alert('Không nhập được ZIP: '+e.message)}
+ $('file').value='';
+};
+$('q').value=new URLSearchParams(location.search).get('q')||'';
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
 query();
 </script></body></html>
