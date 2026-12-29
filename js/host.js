@@ -67,7 +67,7 @@ $('measure').onclick=()=>{
  measuring=[];$('measure').textContent='Xong đo';board('Bấm Phát rồi chạm theo tiếng pip, xong bấm "Xong đo".');
 };
 $('mode').onclick=()=>{
- hostOn=!hostOn;stop();turn=stamp=frozen=note=null;$('host').hidden=!hostOn;
+ hostOn=!hostOn;document.body.classList.toggle('duel',hostOn);stop();turn=stamp=frozen=note=null;$('host').hidden=!hostOn;
  $('mode').textContent=hostOn?'Thoát đối kháng':'🎮 Đối kháng';
  if(hostOn){if(+$('sec').value<0)$('sec').value=0;$('bar').classList.remove('hide');board()}
 };

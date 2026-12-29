@@ -47,3 +47,4 @@ Mở `index.html` bằng Chrome, Edge hoặc Safari. Âm thanh chỉ phát sau k
 - v4.5: game tự xếp nhạc theo nhịp (Mặc định, Giáng Sinh, Tết), đổi tốc độ không méo; bỏ audio/background.mp3.
   Linh vật dùng 5 đoạn hoạt hình mới trong img/carlo/: idle, talk, thinking, correct, sad.
 - v4.6: Hint cho mọi từ (cần giáo lý viên duyệt); nhạc riêng Mùa Hè, Trung Thu; vật trang trí có viền sticker.
+- v4.7: sửa lỗi nhảy nền: thanh nút nằm trong dải cố định ở đáy (một hàng; đối kháng thêm hai hàng cho host); màn hình hẹp thì vuốt ngang thanh nút.

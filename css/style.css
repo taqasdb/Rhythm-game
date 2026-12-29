@@ -81,3 +81,23 @@ body.playing .idle{display:none}
 /* v4.3: màn chính thân thiện hơn khi có chủ đề */
 #home.themed .box{background:#fffdf8ee;border-radius:28px;padding:18px;box-shadow:0 10px 30px #0004;border:3px solid #fff}
 .card,.big{border-radius:18px;transition:transform .15s}.card:hover,.big:hover{transform:translateY(-3px)}
+
+/* v4.7: thanh nút nằm trong dải cố định ở đáy, hình không bị nhảy khi ẩn/hiện */
+:root{--row:56px;--host:92px;--band:calc(var(--row) + env(safe-area-inset-bottom,0px))}
+#band{position:fixed;left:0;bottom:0;width:0;height:var(--band);visibility:hidden}
+body.duel #band{height:calc(var(--band) + var(--host))}
+#bar,#host{box-sizing:border-box;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}
+#bar{height:var(--band);padding:0 8px env(safe-area-inset-bottom,0px)}
+#bar>*,#host>*{flex:none;white-space:nowrap}
+/* canh giữa mà vẫn cuộn được khi màn hình hẹp */
+#bar::before,#bar::after,#host::before,#host::after{content:"";margin:auto}
+#bar::before,#host::before{order:-2}
+#host{position:fixed;left:0;right:0;bottom:var(--band);height:var(--row);padding:0 8px;background:#fffd}
+/* đối kháng: hai hàng gọn, nút chấm điểm đứng trước */
+#host{height:var(--host);flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;overflow:hidden auto}
+#host::before,#host::after{display:none}
+#host>*{padding:5px 10px}#host input{width:96px}#host #tap{padding:5px 22px}
+#tap{order:-5}#wrong{order:-4}#pass{order:-3}#fail{order:-2}#undo{order:-1}
+#settings{position:fixed;left:0;right:0;bottom:var(--band);width:auto;box-sizing:border-box;padding:10px 8px;background:#fffe}
+body.duel #settings{bottom:calc(var(--band) + var(--host))}
+@media(max-width:600px){#bar{gap:4px}#bar select{max-width:112px}#go{order:-1}}

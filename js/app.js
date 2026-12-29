@@ -96,8 +96,8 @@ function card(it,x,y,cw,ch,on,pop,zoom){
 }
 function render(T){
  g.textAlign='center';g.textBaseline='middle';g.drawImage(paper,0,0);
- const bar=$('bar'),d=Math.min(devicePixelRatio||1,2);
- VH=H-(bar.hidden||bar.classList.contains('hide')?0:bar.offsetHeight*d);
+ const d=Math.min(devicePixelRatio||1,2);
+ VH=H-$('band').offsetHeight*d; // dải cố định: ẩn/hiện nút không làm nhảy hình
  const time=performance.now()/1000,cx=W/2,cy=VH/2;
  if(T===null||!data){
   text('TRÒ CHƠI',cx,VH*.14,48*U,'#f57c00');text('NÓI THEO NHỊP BEAT',cx,VH*.25,68*U);
