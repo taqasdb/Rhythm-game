@@ -213,3 +213,50 @@ body.duel #settings{bottom:calc(var(--band) + var(--host))}
 @media (max-width:600px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
  #talk #face[data-k="thinking"]{transform:translateX(19%)}
 }
+
+/* v4.15: màn dọc, nhãn tên canh giữa hai chân Carlo */
+@media (orientation:portrait) and (max-width:600px){
+ #talk .stage{margin-bottom:-10px}
+ #talk #face[data-k="thinking"]{transform:none}
+ #talk .dialog .name{left:calc(48% * .51);right:auto;transform:translateX(-50%);top:-9px}
+}
+
+/* v4.15: nền chủ đề mùa ghép lớp: hai góc trên, một vật bên phải, sàn */
+#talk.nen-lop{--san:calc(var(--dlg,150px) + 60px);--canh:min(30vw,420px);--phai:var(--canh);--binh:min(34dvh,300px);--le:12px;
+ background:var(--tl) left top/var(--canh) auto no-repeat,var(--tr) right top/var(--phai) auto no-repeat,
+  var(--vat) right var(--le) bottom calc(var(--san) - 24px)/auto var(--binh) no-repeat,
+  linear-gradient(to top,var(--dat) 0,var(--dat2) var(--san),var(--vien) var(--san),var(--vien) calc(var(--san) + 4px),#0000 0),var(--troi)}
+#talk.nen-lop::after{display:none}
+#talk.nen-tet{--tl:url(../img/theme/tet-canh.webp);--tr:url(../img/theme/tet-canh-phai.webp);--vat:url(../img/theme/tet-binh.webp);--dat:#b9520f;--dat2:#d4740f;--vien:#f0b23a;--troi:radial-gradient(circle at 50% 40%,#b3181a,#86090c)}
+#talk.nen-giang-sinh{--tl:url(../img/theme/noel-goc.webp);--tr:url(../img/theme/noel-goc-phai.webp);--vat:url(../img/theme/noel-cay.webp);--le:0px;--dat:#5d4450;--dat2:#7d606a;--vien:#a98a8e;--troi:linear-gradient(#fdeed3,#fff6e4)}
+#talk.nen-trung-thu{--tl:url(../img/theme/thu-den.webp);--tr:url(../img/theme/thu-trang.webp);--vat:url(../img/theme/thu-nui.webp);--le:0px;--dat:#3b1d45;--dat2:#5a2a50;--vien:#c9785a;--troi:linear-gradient(#070322,#3a1d52 45%,#a9707a)}
+#talk.nen-he{--tl:url(../img/theme/he-mattroi.svg);--tr:url(../img/theme/he-may.svg);--vat:url(../img/theme/he-dua.svg);--dat:#e8c677;--dat2:#f6dc9a;--vien:#fff;--troi:linear-gradient(#7fd0f7 0,#d4f1fd 52%,#2f9fd0 52%,#63c6df 100%)}
+@media (orientation:portrait) and (max-width:600px){
+ #talk.nen-lop{--canh:52vw;--binh:170px;--san:calc(var(--dlg) + 75px);padding-top:104px}
+ #talk.nen-trung-thu{--canh:32vw;--phai:30vw;--binh:80px}
+ #talk.nen-he{--canh:30vw;--phai:32vw}
+ #talk.nen-trung-thu,#talk.nen-he{background-position:left top,right 146px top 4px,right var(--le) bottom calc(var(--san) - 24px),0 0,0 0}
+ #talk.nen-trung-thu,#talk.nen-he{padding-top:96px}
+ #talk.nen-lop.choose{background-size:var(--canh) auto,var(--phai) auto,0 0,auto,auto}
+}
+@media (orientation:portrait) and (max-width:600px) and (max-height:700px){
+ #talk.nen-lop{--canh:40vw;--binh:135px;padding-top:62px}
+ #talk.nen-trung-thu{--binh:64px}
+ #talk{grid-template-rows:minmax(0,1fr) minmax(0,23dvh) var(--dlg) auto}
+}
+@media (orientation:landscape) and (max-height:500px){
+ #talk.nen-lop{--canh:32vw;--binh:58dvh;--san:64px;padding-right:104px;background-position:left top,right top,right 0 bottom 40px,0 0,0 0}
+ #talk.nen-trung-thu{--canh:24vw;--phai:26vw;--binh:90px}
+ #talk.nen-he{--canh:18vw;--phai:22vw}
+}
+
+/* v4.15: biểu tượng của Carlo có viền sticker trắng */
+#talk #emote{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 6px #0006)}
+
+/* v4.15: biểu tượng nằm cạnh đầu Carlo, cỡ theo chiều cao người Carlo. --w là bề rộng ảnh đang hiển thị */
+#talk .actor{container-type:size}
+#talk #emote{--w:min(100cqw,107.5cqh);--day:0px;line-height:1;font-size:calc(var(--w)*.17);
+ left:calc(50cqw + var(--w)*.13 + var(--day));top:calc(100cqh - var(--w)*.93)}
+@media (max-height:500px) and (orientation:landscape){
+ #talk #face[data-k="thinking"]~#emote{--day:19cqw}
+}

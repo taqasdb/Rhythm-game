@@ -22,10 +22,13 @@ function applyTheme(){
  home.style.background=theme.photo?`url(img/theme/${theme.photo}.webp) center/cover`:theme.bg||'';
  home.classList.toggle('themed',!!theme.bg);
  (theme.pairs||[]).flat().forEach(pic);if(theme.photo)pic(theme.photo);
- const back=theme.photo||theme.talk;
+ const lop=Object.keys(THEMES).find(k=>k&&THEMES[k]===theme); // chủ đề mùa: nền ghép lớp trong CSS
+ talk.classList.remove('nen-lop',...Object.keys(THEMES).filter(Boolean).map(k=>'nen-'+k));
+ if(lop)talk.classList.add('nen-lop','nen-'+lop);
+ const back=lop?'':theme.photo||theme.talk;
  talk.style.background=back?`url(img/theme/${back}.webp) ${theme.photo?'center':'center bottom'}/cover`:'';
  talk.classList.toggle('nen-mac-dinh',back===THEMES[''].talk);
- const sc=talk.querySelector('.scene');sc.style.display=back?'none':'';
+ const sc=talk.querySelector('.scene');sc.style.display=back||lop?'none':'';
  sc.querySelector('rect').setAttribute('fill',theme.sky||'#aee0ff');
  sc.querySelectorAll('path')[0].setAttribute('fill',theme.hill||'#9bd67a');
  sc.querySelectorAll('path')[4].setAttribute('fill',theme.hill||'#7cc463');
