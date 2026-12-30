@@ -72,3 +72,4 @@ Nếu nhánh chính không tên `main`, sửa hai chỗ `main` trong `.github/wo
 - v4.11: tự đăng lên GitHub Pages sau khi kiểm tra đạt.
 - v4.12: góc suy ngẫm gom vào giữa màn hình, thẻ kiểu sticker lớn hơn trên nền mờ, nút Kết thúc ở góc trên phải, ô chữ thấp hơn, nhãn level chỉ hiện khi chơi cả bài.
 - v4.13: Carlo cố định ở mé trái, chạm đáy màn hình; thẻ sticker nghiêng, viền kép, bóng đổ; ảnh đã tách nền ở data/keywords/sticker (tạo lại bằng python3 tools/sticker.py sau khi thêm hay đổi ảnh).
+- v4.14: Góc suy ngẫm trên điện thoại: bố cục riêng cho dọc và ngang, Carlo đứng cố định sát hộp thoại hoặc đáy màn hình; nền mới cho chủ đề Mặc định (img/theme/mac-dinh-bg.webp), nền mờ và tối nhẹ.

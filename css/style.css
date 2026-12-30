@@ -44,7 +44,7 @@ body.playing .idle{display:none}
 /* v1.10: trò chuyện với linh vật */
 #talk{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;overflow:auto}
 #talk[hidden]{display:none}
-#talk .scene{position:fixed;inset:0;width:100%;height:100%;filter:blur(2px);z-index:-1}
+#talk .scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 #talk .stage{flex:1 0 150px;position:relative;width:100%}
 .actor{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;transform-origin:bottom;animation:tho 3s ease-in-out infinite}
 .actor img{height:100%;max-width:100%;object-fit:contain;object-position:bottom}
@@ -67,7 +67,6 @@ body.playing .idle{display:none}
 /* v4.0: chọn hình và thẻ lựa chọn */
 #picks .card{position:relative}#picks .card small{display:block;font-size:11px;background:none}
 #picks{max-height:50vh;overflow:auto;width:min(900px,100%);flex:none}
-#talk.choose .scene{filter:blur(5px) brightness(.45)}
 #picks .focus{height:min(18vh,150px);flex-basis:100%;object-fit:contain}
 #picks .choice{width:min(230px,42vw);min-height:100px;font-size:18px;border-width:3px;border-radius:18px}
 #picks .card{width:86px;padding:5px;gap:3px}#picks .card img{width:48px;height:48px}
@@ -173,3 +172,44 @@ body.duel #settings{bottom:calc(var(--band) + var(--host))}
 #picks.grid button.card{width:100%;height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px;font-size:var(--fs);line-height:1.15}
 #picks.grid button.card img{width:80%;height:58%;aspect-ratio:auto;object-fit:contain}
 #picks.grid button.card small{font-size:.65em;line-height:1}
+
+/* v4.14: Góc suy ngẫm trên điện thoại */
+/* Góc suy ngẫm, điện thoại dọc: hình chọn ở trên, Carlo dưới trái */
+@media (orientation:portrait) and (max-width:600px){
+ #talk{--dlg:clamp(112px,18dvh,150px);grid-template-columns:48% minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,30dvh) var(--dlg) auto;row-gap:8px;padding-top:58px}
+ #talk #picks{grid-area:1/1/2/-1}
+ #talk .stage{grid-area:2/1/3/2;height:100%;min-height:0;margin-bottom:-20px}
+ #talk .actor{animation:none} /* đứng yên, chân nấp sau hộp thoại */
+ #talk.nen-mac-dinh{background-position:72% bottom!important}
+ #talk .dialog{grid-area:3/1/4/-1}
+ #talk>small{grid-area:4/1/5/-1;font-size:11px;line-height:1.25}
+ #talk #picks .focus{height:min(34dvh,calc(100dvh - 30dvh - var(--dlg) - 160px));max-width:90%}
+ #talk #picks .corner{position:fixed;right:16px;left:auto;width:42%;bottom:calc(var(--dlg) + 72px + env(safe-area-inset-bottom,0px))}
+ #talk #picks .corner.left{bottom:calc(var(--dlg) + 122px + env(safe-area-inset-bottom,0px))}
+ #talk.choose #picks{align-content:center}
+}
+
+/* Góc suy ngẫm, điện thoại ngang: Carlo cột trái, hình chọn và lời thoại cột phải */
+@media (orientation:landscape) and (max-height:500px){
+ #talk{--dlg:clamp(88px,26dvh,108px);--btn-w:120px;--btn-h:40px;--btn-x:max(10px,env(safe-area-inset-left));grid-template-columns:30% minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dlg) auto;justify-content:stretch;align-content:stretch;gap:14px 10px;padding:8px max(10px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ #talk .stage{grid-area:1/1/-1/2;height:auto;min-height:0;max-height:none;align-self:stretch;margin:0 0 calc(-8px - env(safe-area-inset-bottom,0px))}
+ #talk .actor{animation:none}
+ #talk .actor img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+ #talk #picks{grid-area:1/2;width:100%;height:100%;align-self:stretch;justify-self:stretch;padding:10px;gap:10px}
+ #talk .dialog{grid-area:2/2;width:100%;max-width:none;height:var(--dlg);padding:14px 16px 8px}
+ #talk .dialog p{font-size:16px}
+ #talk>small{grid-area:3/2;justify-self:center;margin-top:-11px;background:#fffc;font-size:9px;line-height:1.3;padding:0 6px;white-space:nowrap}
+ #talk #picks button.end,#talk #picks .corner{position:fixed;left:var(--btn-x);right:auto;width:var(--btn-w);height:var(--btn-h);box-sizing:border-box;margin:0;padding:0;font-size:14px;z-index:3}
+ #talk #picks button.end{top:8px}
+ #talk #picks .corner.left{top:calc(16px + var(--btn-h));bottom:auto}
+ #talk #picks .corner.right{top:calc(24px + 2*var(--btn-h));bottom:auto}
+ #talk.choose #picks{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-content:stretch}
+ #talk.choose #picks .focus{width:100%;height:100%;min-height:0}
+}
+
+/* Nền mờ và tối nhẹ (mọi cỡ màn hình) */
+#talk::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0b1a3326;-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
+/* Dáng "suy nghĩ" lệch trái trong khung ảnh: đẩy sang cho khớp các dáng khác */
+@media (max-width:600px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
+ #talk #face[data-k="thinking"]{transform:translateX(19%)}
+}
