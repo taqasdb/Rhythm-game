@@ -38,8 +38,9 @@ function fit(){
   const r=Math.ceil(n/c),w=(W-g*(c+1)-6)/c,h=(H-g*(r+1)-6)/r,s=Math.min(w,h/1.12,230);
   if(s>best||(c===n&&n<=3&&W>H&&s>=best)){best=s;cols=c;high=h}
  }
- const size=Math.max(78,Math.floor(best));
- for(const [k,v] of Object.entries({'--cols':cols,'--cw':size+'px','--ch':Math.max(88,Math.floor(Math.min(high,size*1.18)))+'px','--g':g+'px','--fs':Math.max(12,Math.min(24,size*.13))+'px'}))box.style.setProperty(k,v);
+ const low=H<300; // khung thấp (máy nhỏ): cho thẻ nhỏ hơn để không bị khuất
+ const size=Math.max(low?66:78,Math.floor(best));
+ for(const [k,v] of Object.entries({'--cols':cols,'--cw':size+'px','--ch':Math.max(low?74:88,Math.floor(Math.min(high,size*1.18)))+'px','--g':g+'px','--fs':Math.max(12,Math.min(24,size*.13))+'px'}))box.style.setProperty(k,v);
 }
 addEventListener('resize',()=>{if(!talk.hidden)fit()});
 function view(say,m,...buttons){
