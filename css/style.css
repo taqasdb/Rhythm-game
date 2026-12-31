@@ -227,27 +227,49 @@ body.duel #settings{bottom:calc(var(--band) + var(--host))}
   var(--vat) right var(--le) bottom calc(var(--san) - 24px)/auto var(--binh) no-repeat,
   linear-gradient(to top,var(--dat) 0,var(--dat2) var(--san),var(--vien) var(--san),var(--vien) calc(var(--san) + 4px),#0000 0),var(--troi)}
 #talk.nen-lop::after{display:none}
-#talk.nen-tet{--tl:url(../img/theme/tet-canh.webp);--tr:url(../img/theme/tet-canh-phai.webp);--vat:url(../img/theme/tet-binh.webp);--dat:#b9520f;--dat2:#d4740f;--vien:#f0b23a;--troi:radial-gradient(circle at 50% 40%,#b3181a,#86090c)}
 #talk.nen-giang-sinh{--tl:url(../img/theme/noel-goc.webp);--tr:url(../img/theme/noel-goc-phai.webp);--vat:url(../img/theme/noel-cay.webp);--le:0px;--dat:#5d4450;--dat2:#7d606a;--vien:#a98a8e;--troi:linear-gradient(#fdeed3,#fff6e4)}
-#talk.nen-trung-thu{--tl:url(../img/theme/thu-den.webp);--tr:url(../img/theme/thu-trang.webp);--vat:url(../img/theme/thu-nui.webp);--le:0px;--dat:#3b1d45;--dat2:#5a2a50;--vien:#c9785a;--troi:linear-gradient(#070322,#3a1d52 45%,#a9707a)}
-#talk.nen-he{--tl:url(../img/theme/he-mattroi.svg);--tr:url(../img/theme/he-may.svg);--vat:url(../img/theme/he-dua.svg);--dat:#e8c677;--dat2:#f6dc9a;--vien:#fff;--troi:linear-gradient(#7fd0f7 0,#d4f1fd 52%,#2f9fd0 52%,#63c6df 100%)}
 @media (orientation:portrait) and (max-width:600px){
  #talk.nen-lop{--canh:52vw;--binh:170px;--san:calc(var(--dlg) + 75px);padding-top:104px}
- #talk.nen-trung-thu{--canh:32vw;--phai:30vw;--binh:80px}
- #talk.nen-he{--canh:30vw;--phai:32vw}
- #talk.nen-trung-thu,#talk.nen-he{background-position:left top,right 146px top 4px,right var(--le) bottom calc(var(--san) - 24px),0 0,0 0}
- #talk.nen-trung-thu,#talk.nen-he{padding-top:96px}
  #talk.nen-lop.choose{background-size:var(--canh) auto,var(--phai) auto,0 0,auto,auto}
 }
 @media (orientation:portrait) and (max-width:600px) and (max-height:700px){
  #talk.nen-lop{--canh:40vw;--binh:135px;padding-top:62px}
- #talk.nen-trung-thu{--binh:64px}
  #talk{grid-template-rows:minmax(0,1fr) minmax(0,23dvh) var(--dlg) auto}
 }
 @media (orientation:landscape) and (max-height:500px){
  #talk.nen-lop{--canh:32vw;--binh:58dvh;--san:64px;padding-right:104px;background-position:left top,right top,right 0 bottom 40px,0 0,0 0}
- #talk.nen-trung-thu{--canh:24vw;--phai:26vw;--binh:90px}
- #talk.nen-he{--canh:18vw;--phai:22vw}
+}
+
+/* v4.17: Tết, Trung Thu, Mùa Hè ghép từ hình tách nền; vật đứng đều đặt trên sàn */
+#talk.nen-tet{--san:calc(var(--dlg,150px) + 60px);background-color:#8f0c0e;background-image:url(../img/theme/tet-canh.webp),url(../img/theme/tet-canh-phai.webp),url(../img/theme/tet-phao.webp),url(../img/theme/tet-banh.webp),url(../img/theme/tet-binh.webp),url(../img/theme/tet-san.webp),url(../img/theme/tet-rem.webp),url(../img/theme/tet-rem.webp),radial-gradient(circle at 50% 40%,#b3181a,#86090c);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+#talk.nen-tet{background-position:left top,right top,right 16% top 40px,right 11% bottom calc(var(--san) - 34px),right 2% bottom calc(var(--san) - 30px),center bottom,left top,right top,0 0;background-size:30vw auto,30vw auto,auto 40vh,auto 20vh,auto 38vh,100% var(--san),auto 100%,auto 100%,100% 100%}
+@media (orientation:portrait) and (max-width:600px){
+ #talk.nen-tet{--san:calc(var(--dlg) + 100px);padding-top:104px;background-position:left top,right top,right 2px top 30px,right 70px bottom calc(var(--san) - 62px),right 4px bottom calc(var(--san) - 50px),center bottom,left top,right top,0 0;background-size:54vw auto,54vw auto,auto 360px,auto 86px,auto 150px,auto var(--san),16.67vw auto,16.67vw auto,100% 100%;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat-y,repeat-y,no-repeat}
+ #talk.nen-tet.choose{background-position:left top,right top,right 2px top 30px,0 0,0 0,center bottom,left top,right top,0 0;background-size:54vw auto,54vw auto,auto 300px,0 0,0 0,auto var(--san),16.67vw auto,16.67vw auto,100% 100%}
+}
+@media (orientation:portrait) and (max-width:600px) and (max-height:700px){ #talk.nen-tet{padding-top:62px} }
+@media (orientation:landscape) and (max-height:500px){
+ #talk.nen-tet{--san:84px;padding-right:104px;background-position:left top,right top,right 36px top 30px,right 2px bottom calc(var(--san) - 76px),right 24px bottom calc(var(--san) - 44px),center bottom,left -40px top,right top,0 0;background-size:32vw auto,32vw auto,auto 46dvh,auto 64px,auto 46dvh,100% var(--san),auto 100%,auto 100%,100% 100%}
+}
+#talk.nen-trung-thu{--san:calc(var(--dlg,150px) + 60px);background-color:#3b1d45;background-image:url(../img/theme/thu-den.webp),url(../img/theme/thu-trang.webp),url(../img/theme/thu-nui.webp),url(../img/theme/thu-nui-trai.webp),linear-gradient(to top,#3b1d45,#5a2a50),linear-gradient(#070322,#3a1d52 45%,#a9707a);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+#talk.nen-trung-thu{background-position:left 3% top 3%,right 7% top 6%,right -20px bottom calc(var(--san) - 40px),left -20px bottom calc(var(--san) - 40px),left bottom,0 0;background-size:auto 30vh,auto 24vh,auto 30vh,auto 30vh,100% var(--san),100% 100%}
+@media (orientation:portrait) and (max-width:600px){
+ #talk.nen-trung-thu{--san:calc(var(--dlg) + 100px);padding-top:104px;background-position:left 6px top 4px,right 150px top 4px,right -24px bottom calc(var(--san) - 40px),left -70px bottom calc(var(--san) - 40px),left bottom,0 0;background-size:auto 100px,auto 96px,auto 110px,auto 130px,100% var(--san),100% 100%}
+ #talk.nen-trung-thu.choose{background-position:left 6px top 4px,right 150px top 4px,right -24px bottom calc(var(--san) - 40px),left -70px bottom calc(var(--san) - 40px),left bottom,0 0;background-size:auto 100px,auto 96px,auto 110px,auto 130px,100% var(--san),100% 100%}
+}
+@media (orientation:portrait) and (max-width:600px) and (max-height:700px){ #talk.nen-trung-thu{padding-top:62px} }
+@media (orientation:landscape) and (max-height:500px){
+ #talk.nen-trung-thu{--san:84px;padding-right:104px;background-position:left 150px top 6px,right 10px top 8px,right -60px bottom calc(var(--san) - 30px),left -70px bottom calc(var(--san) - 30px),left bottom,0 0;background-size:auto 34dvh,auto 88px,auto 100px,auto 130px,100% var(--san),100% 100%}
+}
+#talk.nen-he{--san:calc(var(--dlg,150px) + 60px);background-color:#fef8e3;background-image:url(../img/theme/he-mattroi.webp),url(../img/theme/he-cua.webp),url(../img/theme/he-xo.webp),url(../img/theme/he-traidua.webp),url(../img/theme/he-so.webp),url(../img/theme/he-dep.webp),url(../img/theme/he-phao.webp),url(../img/theme/he-dua.webp),url(../img/theme/he-cat.webp);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+#talk.nen-he{background-position:right 8% top 8%,right 24% bottom calc(var(--san) - 76px),right 13% bottom calc(var(--san) - 50px),right 3% bottom calc(var(--san) - 56px),right 34% bottom 40px,right 2% bottom 24px,left 22% bottom 30px,left -30px bottom calc(var(--san) - 90px),center bottom;background-size:auto 18vh,auto 11vh,auto 16vh,auto 14vh,auto 9vh,auto 13vh,auto 16vh,auto 62vh,100% var(--san)}
+@media (orientation:portrait) and (max-width:600px){
+ #talk.nen-he{--san:calc(var(--dlg) + 100px);padding-top:104px;background-position:left 34% top 8px,right 92px bottom calc(var(--san) - 80px),right 6px bottom calc(var(--san) - 66px),right 52px bottom calc(var(--san) - 30px),right 8px bottom 8px,0 0,0 0,right -22px bottom calc(var(--san) - 84px),center bottom;background-size:auto 86px,auto 52px,auto 78px,auto 60px,auto 34px,0 0,0 0,auto 260px,auto var(--san)}
+ #talk.nen-he.choose{background-position:left 34% top 8px,0 0,0 0,0 0,right 8px bottom 8px,0 0,0 0,right -22px bottom calc(var(--san) - 84px),center bottom;background-size:auto 86px,0 0,0 0,0 0,auto 34px,0 0,0 0,auto 260px,auto var(--san)}
+}
+@media (orientation:portrait) and (max-width:600px) and (max-height:700px){ #talk.nen-he{padding-top:62px} }
+@media (orientation:landscape) and (max-height:500px){
+ #talk.nen-he{--san:84px;padding-right:104px;background-position:right 12px top 8px,right 26px bottom 14px,right 4px bottom 34px,right 56px bottom 48px,right 4px bottom 4px,0 0,0 0,left -16px bottom 34px,center bottom;background-size:auto 80px,auto 46px,auto 66px,auto 52px,auto 30px,0 0,0 0,auto 84dvh,100% var(--san)}
 }
 
 /* v4.15: biểu tượng của Carlo có viền sticker trắng */
@@ -260,3 +282,4 @@ body.duel #settings{bottom:calc(var(--band) + var(--host))}
 @media (max-height:500px) and (orientation:landscape){
  #talk #face[data-k="thinking"]~#emote{--day:19cqw}
 }
+#talk.nen-tet::after,#talk.nen-trung-thu::after,#talk.nen-he::after{display:none}

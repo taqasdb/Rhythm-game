@@ -74,3 +74,6 @@ Nếu nhánh chính không tên `main`, sửa hai chỗ `main` trong `.github/wo
 - v4.13: Carlo cố định ở mé trái, chạm đáy màn hình; thẻ sticker nghiêng, viền kép, bóng đổ; ảnh đã tách nền ở data/keywords/sticker (tạo lại bằng python3 tools/sticker.py sau khi thêm hay đổi ảnh).
 - v4.14: Góc suy ngẫm trên điện thoại: bố cục riêng cho dọc và ngang, Carlo đứng cố định sát hộp thoại hoặc đáy màn hình; nền mới cho chủ đề Mặc định (img/theme/mac-dinh-bg.webp), nền mờ và tối nhẹ.
 - v4.15: nhãn tên nằm giữa hai chân Carlo (màn dọc); biểu tượng ❓⭐💡 có viền sticker, đặt cạnh đầu theo tỉ lệ người; nền Giáng Sinh, Tết, Trung Thu, Mùa Hè ở Góc suy ngẫm được ghép lớp riêng cho dọc và ngang.
+- v4.16: nền Mùa Hè ở Góc suy ngẫm dùng bộ hình tách nền mới (cát, mặt trời, dừa, cua, xô, trái dừa, vỏ sò).
+- v4.17: Tết và Trung Thu dùng bộ hình tách nền mới (tách từ nền xanh); cây dừa Mùa Hè mọc từ bãi cát.
+- v4.18: rèm Tết trên màn dọc chỉ chiếm tổng khoảng 1/3 bề ngang.

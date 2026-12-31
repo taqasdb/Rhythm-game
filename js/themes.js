@@ -24,7 +24,7 @@ function applyTheme(){
  (theme.pairs||[]).flat().forEach(pic);if(theme.photo)pic(theme.photo);
  const lop=Object.keys(THEMES).find(k=>k&&THEMES[k]===theme); // chủ đề mùa: nền ghép lớp trong CSS
  talk.classList.remove('nen-lop',...Object.keys(THEMES).filter(Boolean).map(k=>'nen-'+k));
- if(lop)talk.classList.add('nen-lop','nen-'+lop);
+ if(lop)talk.classList.add(...(lop==='giang-sinh'?['nen-lop']:[]),'nen-'+lop);
  const back=lop?'':theme.photo||theme.talk;
  talk.style.background=back?`url(img/theme/${back}.webp) ${theme.photo?'center':'center bottom'}/cover`:'';
  talk.classList.toggle('nen-mac-dinh',back===THEMES[''].talk);
