@@ -1,86 +1,81 @@
 body{margin:0;overflow:hidden;background:#f1f0ec;color:#15233b;font:600 14px system-ui,sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fffd;transition:opacity .3s}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:center;background:#fffd;transition:opacity .3s}
 #bar.hide{opacity:0;pointer-events:none}
 button,select{font:inherit;padding:6px 12px;border-radius:10px;border:2px solid #15233b;background:#fff;color:inherit}
-label{display:flex;gap:6px;align-items:center}input{width:120px}
-#host{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;width:100%}
+label{display:flex;gap:6px;align-items:center}
+input{width:120px}
+#host{display:flex;align-items:center;width:100%}
 #host[hidden]{display:none}
 #tap{background:#15233b;color:#fff;padding:12px 36px;touch-action:manipulation}
-#pass{border-color:#0a9d3c;color:#0a9d3c}#fail{border-color:#d3141d;color:#d3141d}
-
+#pass{border-color:#0a9d3c;color:#0a9d3c}
+#fail{border-color:#d3141d;color:#d3141d}
 /* v1.5.1: speed selector + quiz editor */
 #speed{min-width:82px}
 #editor{position:fixed;inset:0;z-index:20;background:#101827bb;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
 #editor.open{display:flex}
 .ed-shell{width:min(980px,100%);height:min(92vh,900px);overflow:auto;background:#f8fafc;color:#17243a;border-radius:18px;box-shadow:0 20px 70px #0006;display:flex;flex-direction:column;gap:14px;padding:18px;box-sizing:border-box}
 .ed-shell header,.ed-shell footer,.ed-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ed-shell header b{font-size:19px}.ed-shell header small{display:block;color:#64748b;margin-top:3px}
-.ed-shell button{cursor:pointer}.ed-toolbar{justify-content:flex-start;background:#e9eef6;padding:12px;border-radius:12px}
+.ed-shell header b{font-size:19px}
+.ed-shell header small{display:block;color:#64748b;margin-top:3px}
+.ed-shell button{cursor:pointer}
+.ed-toolbar{justify-content:flex-start;background:#e9eef6;padding:12px;border-radius:12px}
 .ed-toolbar label,.ed-item label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#526176}
 .ed-shell input:not([type=file]),.ed-shell select{min-width:130px;padding:8px;border:1px solid #b8c4d5;border-radius:8px;background:white;color:#17243a;font:inherit}
 #ed-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
 .ed-item{display:grid;grid-template-columns:28px 1fr 1fr auto;align-items:center;gap:8px;background:white;border:1px solid #dce3ed;border-radius:10px;padding:9px}
-.ed-item img{width:48px;height:48px;object-fit:contain;background:#eef2f7;border-radius:7px}.ed-item .no-img{font-size:11px;color:#94a3b8}.ed-item button{padding:3px 9px;color:#b91c1c;border-color:#fecaca}
-.file-label input{max-width:160px;font-size:11px}.ed-rounds{background:#fff;border:1px solid #dce3ed;border-radius:12px;padding:12px}.ed-rounds h3{margin:0 0 4px}.ed-rounds p{color:#64748b;font-size:12px}.ed-rounds #ed-round-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.ed-rounds label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#526176}.ed-rounds input{width:100%;box-sizing:border-box;font-family:ui-monospace,monospace!important}
-.ed-shell footer{border-top:1px solid #dce3ed;padding-top:12px}.ed-shell .primary{background:#176b45;color:white;border-color:#176b45}.ed-shell .danger{border-color:#dc2626;color:#dc2626}#ed-status{font-size:12px;color:#176b45}
-@media(max-width:650px){.ed-shell{padding:10px}.ed-item{grid-template-columns:24px 1fr 1fr}.ed-item img,.ed-item .no-img{grid-column:2}.ed-item button{grid-column:3;grid-row:1}}
-
+.ed-item img{width:48px;height:48px;object-fit:contain;background:#eef2f7;border-radius:7px}
+.ed-item .no-img{font-size:11px;color:#94a3b8}
+.ed-item button{padding:3px 9px;color:#b91c1c;border-color:#fecaca}
+.file-label input{max-width:160px;font-size:11px}
+.ed-rounds{background:#fff;border:1px solid #dce3ed;border-radius:12px;padding:12px}
+.ed-rounds h3{margin:0 0 4px}
+.ed-rounds p{color:#64748b;font-size:12px}
+.ed-rounds #ed-round-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.ed-rounds label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#526176}
+.ed-rounds input{width:100%;box-sizing:border-box;font-family:ui-monospace,monospace!important}
+.ed-shell footer{border-top:1px solid #dce3ed;padding-top:12px}
+.ed-shell .primary{background:#176b45;color:white;border-color:#176b45}
+.ed-shell .danger{border-color:#dc2626;color:#dc2626}
+#ed-status{font-size:12px;color:#176b45}
+@media(max-width:650px){
+ .ed-shell{padding:10px}
+ .ed-item{grid-template-columns:24px 1fr 1fr}
+ .ed-item img,.ed-item .no-img{grid-column:2}
+ .ed-item button{grid-column:3;grid-row:1}
+}
 /* v1.6 */
 #home{position:fixed;inset:0;z-index:10;overflow:auto;background:#f1f0ec;display:flex;padding:16px;box-sizing:border-box;text-align:center}
 #home[hidden],#settings[hidden]{display:none}
 #home .box{margin:auto;width:min(680px,100%)}
-#home h1{margin:0 0 8px;font-size:clamp(28px,6vw,52px);line-height:1.15}#home h1 span{display:block;color:#f57c00;font-size:.6em}
+#home h1{margin:0 0 8px;font-size:clamp(28px,6vw,52px);line-height:1.15}
+#home h1 span{display:block;color:#f57c00;font-size:.6em}
 #home h2{font-size:15px;margin:8px}
 #cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .card{width:120px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;font-size:14px;overflow:hidden}
-.card img{width:90px;height:90px;object-fit:contain}.card.on{border-color:#00b32d;box-shadow:0 0 0 4px #00e33a66}
+.card img{width:90px;height:90px;object-fit:contain}
+.card.on{border-color:#00b32d;box-shadow:0 0 0 4px #00e33a66}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
-.big{font-size:19px;padding:12px 26px}#solo{background:#15233b;color:#fff}
+.big{font-size:19px;padding:12px 26px}
+#solo{background:#15233b;color:#fff}
 summary{cursor:pointer;padding:8px}
-#settings{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
+#settings{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 body.playing .idle{display:none}
-
-/* v1.10: trò chuyện với linh vật */
-#talk{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;overflow:auto}
-#talk[hidden]{display:none}
-#talk .scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-#talk .stage{flex:1 0 150px;position:relative;width:100%}
-.actor{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;transform-origin:bottom;animation:tho 3s ease-in-out infinite}
-.actor img{height:100%;max-width:100%;object-fit:contain;object-position:bottom}
-.actor.ask{animation:nghieng .8s ease-out}.actor.yes{animation:vui .6s ease-out 2}.actor.retry{animation:nghieng 1.4s ease-in-out}
-#emote{position:absolute;top:4%;left:calc(50% + 14vh);font-size:clamp(30px,8vh,64px);animation:tho 1s ease-in-out infinite}
-@keyframes tho{50%{transform:scale(1.015,1.025)}}
-@keyframes nghieng{50%{transform:rotate(-3deg)}}
-@keyframes vui{40%{transform:translateY(-6%) scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.actor,#emote{animation:none!important}}
-#picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#picks button{font-size:16px;box-shadow:0 4px 0 #15233b55}#picks button:disabled{opacity:.45}
-#picks .card{width:104px}#picks .card img{width:64px;height:64px}
 .dialog{position:relative;width:min(820px,100%);box-sizing:border-box;background:#fff6dfee;border:3px solid #c9a25a;border-radius:22px;padding:20px 24px 14px;text-align:left;cursor:pointer}
 .dialog p{margin:0;min-height:2.6em;font-size:clamp(17px,2.6vw,23px)}
 .name{position:absolute;top:-14px;left:22px;background:#d3362f;color:#fff;border-radius:12px;padding:3px 16px}
-#more{position:absolute;right:16px;bottom:6px;color:#c9a25a}#more[hidden]{display:none}
-#talk small{background:#fffc;border-radius:8px;padding:1px 8px;font-size:12px}
-#home input[type=checkbox]{width:auto}#home label{justify-content:center}
-
-/* v4.0: chọn hình và thẻ lựa chọn */
-#picks .card{position:relative}#picks .card small{display:block;font-size:11px;background:none}
-#picks{max-height:50vh;overflow:auto;width:min(900px,100%);flex:none}
-#picks .focus{height:min(18vh,150px);flex-basis:100%;object-fit:contain}
-#picks .choice{width:min(230px,42vw);min-height:100px;font-size:18px;border-width:3px;border-radius:18px}
-#picks .card{width:86px;padding:5px;gap:3px}#picks .card img{width:48px;height:48px}
-
+#more{position:absolute;right:16px;bottom:6px;color:#c9a25a}
+#more[hidden]{display:none}
+#home input[type=checkbox]{width:auto}
+#home label{justify-content:center}
 /* v4.2 */
-#chips{margin:4px 0 10px}#chips button.on{background:#15233b;color:#fff}.card[hidden]{display:none}
-#picks .corner{position:fixed;bottom:8px;font-size:14px;padding:8px 14px;z-index:2}
-#picks .corner.left{left:10px}#picks .corner.right{right:10px}
-#talk.choose{padding-bottom:56px}#picks .focus{height:min(22vh,180px)}
-
+#chips{margin:4px 0 10px}
+#chips button.on{background:#15233b;color:#fff}
+.card[hidden]{display:none}
 /* v4.3: màn chính thân thiện hơn khi có chủ đề */
 #home.themed .box{background:#fffdf8ee;border-radius:28px;padding:18px;box-shadow:0 10px 30px #0004;border:3px solid #fff}
-.card,.big{border-radius:18px;transition:transform .15s}.card:hover,.big:hover{transform:translateY(-3px)}
-
+.card,.big{border-radius:18px;transition:transform .15s}
+.card:hover,.big:hover{transform:translateY(-3px)}
 /* v4.7: thanh nút nằm trong dải cố định ở đáy, hình không bị nhảy khi ẩn/hiện */
 :root{--row:56px;--host:92px;--band:calc(var(--row) + env(safe-area-inset-bottom,0px))}
 #band{position:fixed;left:0;bottom:0;width:0;height:var(--band);visibility:hidden}
@@ -91,195 +86,23 @@ body.duel #band{height:calc(var(--band) + var(--host))}
 /* canh giữa mà vẫn cuộn được khi màn hình hẹp */
 #bar::before,#bar::after,#host::before,#host::after{content:"";margin:auto}
 #bar::before,#host::before{order:-2}
-#host{position:fixed;left:0;right:0;bottom:var(--band);height:var(--row);padding:0 8px;background:#fffd}
+#host{position:fixed;left:0;right:0;bottom:var(--band);padding:0 8px;background:#fffd}
 /* đối kháng: hai hàng gọn, nút chấm điểm đứng trước */
 #host{height:var(--host);flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;overflow:hidden auto}
 #host::before,#host::after{display:none}
-#host>*{padding:5px 10px}#host input{width:96px}#host #tap{padding:5px 22px}
-#tap{order:-5}#wrong{order:-4}#pass{order:-3}#fail{order:-2}#undo{order:-1}
+#host>*{padding:5px 10px}
+#host input{width:96px}
+#host #tap{padding:5px 22px}
+#tap{order:-5}
+#wrong{order:-4}
+#pass{order:-3}
+#fail{order:-2}
+#undo{order:-1}
 #settings{position:fixed;left:0;right:0;bottom:var(--band);width:auto;box-sizing:border-box;padding:10px 8px;background:#fffe}
 body.duel #settings{bottom:calc(var(--band) + var(--host))}
-@media(max-width:600px){#bar{gap:4px}#bar select{max-width:112px}#go{order:-1}}
-
-/* v4.9: góc suy ngẫm chia vùng cố định: Carlo trái, hình chọn phải, ô chữ cao không đổi */
-#talk{--dlg:clamp(104px,26vh,170px);display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dlg) auto;row-gap:18px;column-gap:12px;overflow:hidden}
-#talk .stage{grid-area:1/1;min-height:0;height:100%}
-#picks{grid-area:1/2;width:100%;height:100%;min-height:0;max-height:none;overflow:auto;align-content:flex-start;align-content:safe center}
-#talk .dialog{grid-area:2/1/3/-1;justify-self:center;height:var(--dlg)}
-#talk .dialog p{height:100%;min-height:0;overflow:auto;font-size:clamp(16px,min(2.6vw,4.5vh),22px);line-height:1.35}
-#talk>small{grid-area:3/1/4/-1;justify-self:center}
-#talk.choose{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
-#picks .corner,#picks .corner.left,#picks .corner.right{position:static}
-#picks .focus{height:min(38vh,220px);max-width:100%}
-.actor.ask,.actor.yes,.actor.retry{animation:tho 3s ease-in-out infinite}
-#emote{left:68%}
-/* màn hình dọc: Carlo trên, hình giữa, ô chữ dưới */
-@media(orientation:portrait){
- #talk{--dlg:clamp(150px,24vh,200px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,4fr) minmax(0,5fr) var(--dlg) auto}
- #talk .stage{grid-area:1/1}#picks{grid-area:2/1}#talk .dialog{grid-area:3/1}#talk>small{grid-area:4/1}
+@media(max-width:600px){
+ #bar{gap:4px}
+ #bar select{max-width:112px}
+ #go{order:-1}
 }
-
-/* v4.12: cụm trò chuyện nằm giữa màn hình, thẻ kiểu sticker */
-#talk{--cw:clamp(92px,min(12vw,22vh),190px);--dlg:clamp(104px,16vh,150px);grid-template-columns:minmax(0,430px) minmax(0,760px);grid-template-rows:minmax(0,min(60vh,600px)) var(--dlg) auto;justify-content:center;align-content:center;padding-top:48px}
-#talk .dialog{width:100%;max-width:1202px}
-#talk .dialog p{font-size:clamp(16px,min(2vw,4.5vh),24px)}
-#picks{align-self:center;justify-self:center;width:auto;max-width:100%;height:auto;max-height:100%;box-sizing:border-box;gap:14px;padding:16px;border-radius:28px;background:#fff9;align-content:flex-start}
-#picks:empty{visibility:hidden}
-#picks button{border:4px solid #fff;box-shadow:0 0 0 1px #15233b22,0 6px 14px #0004}
-#picks button:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg)}
-#picks button:focus-visible{outline:3px solid #f57c00;outline-offset:2px}
-#picks .card{width:var(--cw);padding:8px;gap:4px;border-radius:22px;font-size:clamp(15px,calc(var(--cw)*.14),24px)}
-#picks .card img{width:62%;height:auto;aspect-ratio:1;object-fit:contain}
-#picks .card small:empty{display:none}
-/* nhiều từ (chơi cả bài): thẻ nhỏ lại, vùng thẻ tự cuộn */
-#picks button.end{position:fixed;top:10px;right:12px;z-index:3;border-radius:999px;padding:6px 16px;font-size:14px}
-#picks .focus{height:min(32vh,300px);border:6px solid #fff;border-radius:24px;background:#fff;box-shadow:0 8px 18px #0005;box-sizing:border-box}
-#talk>small{font-size:13px;background:#fff}
 /* màn hình đủ cao: 3–4 thẻ xếp 2×2 */
-@media(orientation:landscape) and (min-height:600px){
-}
-@media(orientation:portrait){
- #talk{--cw:clamp(92px,28vw,170px);--dlg:clamp(150px,22vh,200px);grid-template-columns:minmax(0,760px);grid-template-rows:minmax(0,34vh) minmax(0,42vh) var(--dlg) auto}
-}
-@media(max-height:500px){#picks .focus{height:22vh}}
-@media(orientation:portrait){#picks .focus{height:18vh}}
-/* điện thoại ngang: nhường chỗ cho 4 thẻ một hàng */
-@media(orientation:landscape) and (max-height:500px){#talk{grid-template-columns:minmax(0,240px) minmax(0,600px)}}
-
-/* v4.13: thẻ sticker nổi */
-#talk{--cw:clamp(92px,min(13vw,25vh),230px)}
-#picks{background:#ffffff85;border:3px solid #ffffffd0;box-shadow:0 12px 30px #00000026;gap:18px;padding:22px}
-#picks:empty{visibility:hidden}
-#picks button.card{border:6px solid #fff;border-radius:20px;background:#fff;color:#4a2a12;font-weight:800;transform:rotate(-3deg);box-shadow:0 3px 0 #c9ad72,0 14px 20px -4px #0007;transition:transform .15s,box-shadow .15s}
-#picks button.card::after{content:"";position:absolute;inset:2px;border:3px solid #e6cb95;border-radius:13px;pointer-events:none}
-#picks button.card:nth-child(even){transform:rotate(3deg)}
-#picks button.card:hover:not(:disabled){transform:translateY(-6px) scale(1.04);box-shadow:0 3px 0 #c9ad72,0 24px 26px -6px #0007}
-#picks button.card img{width:74%;filter:drop-shadow(0 1px 1px #0006) drop-shadow(0 6px 5px #0004)}
-#picks img.focus{border:0;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 2px 2px #0007) drop-shadow(0 10px 10px #0006)}
-#picks button.end{background:linear-gradient(#ff7357,#dd3f2b);color:#fff;border:4px solid #fff;border-radius:16px;font-size:clamp(14px,2.4vh,22px);font-weight:800;padding:8px 20px;box-shadow:0 4px 0 #a32c1d,0 8px 14px #0005}
-@media(prefers-reduced-motion:reduce){#picks button.card{transition:none}}
-/* màn hình ngang: Carlo cố định cả mé trái, chân chạm đáy; hình và ô chữ ở mé phải */
-@media(orientation:landscape){
- #talk{--dlg:clamp(104px,14vh,140px);grid-template-columns:38vw minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dlg) auto;justify-content:stretch;align-content:stretch;padding:56px 2vw 8px 0}
- #talk .stage{grid-area:1/1/-1/2;align-self:end;height:calc(100% + 56px);max-height:80vh;margin-bottom:calc(-8px - env(safe-area-inset-bottom,0px))}
- #picks{grid-area:1/2}
- #talk .dialog{grid-area:2/2;max-width:1000px}
- #talk>small{grid-area:3/2}
- .actor img{width:100%;height:100%}
-}
-/* v4.9: lưới thẻ của góc suy ngẫm */
-#picks.grid{display:grid;justify-self:stretch;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;box-sizing:border-box;overflow:auto;grid-template-columns:repeat(var(--cols),var(--cw));grid-auto-rows:var(--ch);gap:var(--g);padding:var(--g);justify-content:safe center;align-content:safe center}
-#picks.grid button.card{width:100%;height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px;font-size:var(--fs);line-height:1.15}
-#picks.grid button.card img{width:80%;height:58%;aspect-ratio:auto;object-fit:contain}
-#picks.grid button.card small{font-size:.65em;line-height:1}
-
-/* v4.14: Góc suy ngẫm trên điện thoại */
-/* Góc suy ngẫm, điện thoại dọc: hình chọn ở trên, Carlo dưới trái */
-@media (orientation:portrait) and (max-width:600px){
- #talk{--dlg:clamp(112px,18dvh,150px);grid-template-columns:48% minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,30dvh) var(--dlg) auto;row-gap:8px;padding-top:58px}
- #talk #picks{grid-area:1/1/2/-1}
- #talk .stage{grid-area:2/1/3/2;height:100%;min-height:0;margin-bottom:-20px}
- #talk .actor{animation:none} /* đứng yên, chân nấp sau hộp thoại */
- #talk.nen-mac-dinh{background-position:72% bottom!important}
- #talk .dialog{grid-area:3/1/4/-1}
- #talk>small{grid-area:4/1/5/-1;font-size:11px;line-height:1.25}
- #talk #picks .focus{height:min(34dvh,calc(100dvh - 30dvh - var(--dlg) - 160px));max-width:90%}
- #talk #picks .corner{position:fixed;right:16px;left:auto;width:42%;bottom:calc(var(--dlg) + 72px + env(safe-area-inset-bottom,0px))}
- #talk #picks .corner.left{bottom:calc(var(--dlg) + 122px + env(safe-area-inset-bottom,0px))}
- #talk.choose #picks{align-content:center}
-}
-
-/* Góc suy ngẫm, điện thoại ngang: Carlo cột trái, hình chọn và lời thoại cột phải */
-@media (orientation:landscape) and (max-height:500px){
- #talk{--dlg:clamp(88px,26dvh,108px);--btn-w:120px;--btn-h:40px;--btn-x:max(10px,env(safe-area-inset-left));grid-template-columns:30% minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--dlg) auto;justify-content:stretch;align-content:stretch;gap:14px 10px;padding:8px max(10px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
- #talk .stage{grid-area:1/1/-1/2;height:auto;min-height:0;max-height:none;align-self:stretch;margin:0 0 calc(-8px - env(safe-area-inset-bottom,0px))}
- #talk .actor{animation:none}
- #talk .actor img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
- #talk #picks{grid-area:1/2;width:100%;height:100%;align-self:stretch;justify-self:stretch;padding:10px;gap:10px}
- #talk .dialog{grid-area:2/2;width:100%;max-width:none;height:var(--dlg);padding:14px 16px 8px}
- #talk .dialog p{font-size:16px}
- #talk>small{grid-area:3/2;justify-self:center;margin-top:-11px;background:#fffc;font-size:9px;line-height:1.3;padding:0 6px;white-space:nowrap}
- #talk #picks button.end,#talk #picks .corner{position:fixed;left:var(--btn-x);right:auto;width:var(--btn-w);height:var(--btn-h);box-sizing:border-box;margin:0;padding:0;font-size:14px;z-index:3}
- #talk #picks button.end{top:8px}
- #talk #picks .corner.left{top:calc(16px + var(--btn-h));bottom:auto}
- #talk #picks .corner.right{top:calc(24px + 2*var(--btn-h));bottom:auto}
- #talk.choose #picks{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-content:stretch}
- #talk.choose #picks .focus{width:100%;height:100%;min-height:0}
-}
-
-/* Nền mờ và tối nhẹ (mọi cỡ màn hình) */
-#talk::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0b1a3326;-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
-/* Dáng "suy nghĩ" lệch trái trong khung ảnh: đẩy sang cho khớp các dáng khác */
-@media (max-width:600px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
- #talk #face[data-k="thinking"]{transform:translateX(19%)}
-}
-
-/* v4.15: màn dọc, nhãn tên canh giữa hai chân Carlo */
-@media (orientation:portrait) and (max-width:600px){
- #talk .stage{margin-bottom:-10px}
- #talk #face[data-k="thinking"]{transform:none}
- #talk .dialog .name{left:calc(48% * .51);right:auto;transform:translateX(-50%);top:-9px}
-}
-
-/* v4.15: nền chủ đề mùa ghép lớp: hai góc trên, một vật bên phải, sàn */
-#talk.nen-lop{--san:calc(var(--dlg,150px) + 60px);--canh:min(30vw,420px);--phai:var(--canh);--binh:min(34dvh,300px);--le:12px;
- background:var(--tl) left top/var(--canh) auto no-repeat,var(--tr) right top/var(--phai) auto no-repeat,
-  var(--vat) right var(--le) bottom calc(var(--san) - 24px)/auto var(--binh) no-repeat,
-  linear-gradient(to top,var(--dat) 0,var(--dat2) var(--san),var(--vien) var(--san),var(--vien) calc(var(--san) + 4px),#0000 0),var(--troi)}
-#talk.nen-lop::after{display:none}
-#talk.nen-giang-sinh{--tl:url(../img/theme/noel-goc.webp);--tr:url(../img/theme/noel-goc-phai.webp);--vat:url(../img/theme/noel-cay.webp);--le:0px;--dat:#5d4450;--dat2:#7d606a;--vien:#a98a8e;--troi:linear-gradient(#fdeed3,#fff6e4)}
-@media (orientation:portrait) and (max-width:600px){
- #talk.nen-lop{--canh:52vw;--binh:170px;--san:calc(var(--dlg) + 75px);padding-top:104px}
- #talk.nen-lop.choose{background-size:var(--canh) auto,var(--phai) auto,0 0,auto,auto}
-}
-@media (orientation:portrait) and (max-width:600px) and (max-height:700px){
- #talk.nen-lop{--canh:40vw;--binh:135px;padding-top:62px}
- #talk{grid-template-rows:minmax(0,1fr) minmax(0,23dvh) var(--dlg) auto}
-}
-@media (orientation:landscape) and (max-height:500px){
- #talk.nen-lop{--canh:32vw;--binh:58dvh;--san:64px;padding-right:104px;background-position:left top,right top,right 0 bottom 40px,0 0,0 0}
-}
-
-/* v4.17: Tết, Trung Thu, Mùa Hè ghép từ hình tách nền; vật đứng đều đặt trên sàn */
-#talk.nen-tet{--san:calc(var(--dlg,150px) + 60px);background-color:#8f0c0e;background-image:url(../img/theme/tet-canh.webp),url(../img/theme/tet-canh-phai.webp),url(../img/theme/tet-phao.webp),url(../img/theme/tet-banh.webp),url(../img/theme/tet-binh.webp),url(../img/theme/tet-san.webp),url(../img/theme/tet-rem.webp),url(../img/theme/tet-rem.webp),radial-gradient(circle at 50% 40%,#b3181a,#86090c);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
-#talk.nen-tet{background-position:left top,right top,right 16% top 40px,right 11% bottom calc(var(--san) - 34px),right 2% bottom calc(var(--san) - 30px),center bottom,left top,right top,0 0;background-size:30vw auto,30vw auto,auto 40vh,auto 20vh,auto 38vh,100% var(--san),auto 100%,auto 100%,100% 100%}
-@media (orientation:portrait) and (max-width:600px){
- #talk.nen-tet{--san:calc(var(--dlg) + 100px);padding-top:104px;background-position:left top,right top,right 2px top 30px,right 70px bottom calc(var(--san) - 62px),right 4px bottom calc(var(--san) - 50px),center bottom,left top,right top,0 0;background-size:54vw auto,54vw auto,auto 360px,auto 86px,auto 150px,auto var(--san),16.67vw auto,16.67vw auto,100% 100%;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat-y,repeat-y,no-repeat}
- #talk.nen-tet.choose{background-position:left top,right top,right 2px top 30px,0 0,0 0,center bottom,left top,right top,0 0;background-size:54vw auto,54vw auto,auto 300px,0 0,0 0,auto var(--san),16.67vw auto,16.67vw auto,100% 100%}
-}
-@media (orientation:portrait) and (max-width:600px) and (max-height:700px){ #talk.nen-tet{padding-top:62px} }
-@media (orientation:landscape) and (max-height:500px){
- #talk.nen-tet{--san:84px;padding-right:104px;background-position:left top,right top,right 36px top 30px,right 2px bottom calc(var(--san) - 76px),right 24px bottom calc(var(--san) - 44px),center bottom,left -40px top,right top,0 0;background-size:32vw auto,32vw auto,auto 46dvh,auto 64px,auto 46dvh,100% var(--san),auto 100%,auto 100%,100% 100%}
-}
-#talk.nen-trung-thu{--san:calc(var(--dlg,150px) + 60px);background-color:#3b1d45;background-image:url(../img/theme/thu-den.webp),url(../img/theme/thu-trang.webp),url(../img/theme/thu-nui.webp),url(../img/theme/thu-nui-trai.webp),linear-gradient(to top,#3b1d45,#5a2a50),linear-gradient(#070322,#3a1d52 45%,#a9707a);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
-#talk.nen-trung-thu{background-position:left 3% top 3%,right 7% top 6%,right -20px bottom calc(var(--san) - 40px),left -20px bottom calc(var(--san) - 40px),left bottom,0 0;background-size:auto 30vh,auto 24vh,auto 30vh,auto 30vh,100% var(--san),100% 100%}
-@media (orientation:portrait) and (max-width:600px){
- #talk.nen-trung-thu{--san:calc(var(--dlg) + 100px);padding-top:104px;background-position:left 6px top 4px,right 150px top 4px,right -24px bottom calc(var(--san) - 40px),left -70px bottom calc(var(--san) - 40px),left bottom,0 0;background-size:auto 100px,auto 96px,auto 110px,auto 130px,100% var(--san),100% 100%}
- #talk.nen-trung-thu.choose{background-position:left 6px top 4px,right 150px top 4px,right -24px bottom calc(var(--san) - 40px),left -70px bottom calc(var(--san) - 40px),left bottom,0 0;background-size:auto 100px,auto 96px,auto 110px,auto 130px,100% var(--san),100% 100%}
-}
-@media (orientation:portrait) and (max-width:600px) and (max-height:700px){ #talk.nen-trung-thu{padding-top:62px} }
-@media (orientation:landscape) and (max-height:500px){
- #talk.nen-trung-thu{--san:84px;padding-right:104px;background-position:left 150px top 6px,right 10px top 8px,right -60px bottom calc(var(--san) - 30px),left -70px bottom calc(var(--san) - 30px),left bottom,0 0;background-size:auto 34dvh,auto 88px,auto 100px,auto 130px,100% var(--san),100% 100%}
-}
-#talk.nen-he{--san:calc(var(--dlg,150px) + 60px);background-color:#fef8e3;background-image:url(../img/theme/he-mattroi.webp),url(../img/theme/he-cua.webp),url(../img/theme/he-xo.webp),url(../img/theme/he-traidua.webp),url(../img/theme/he-so.webp),url(../img/theme/he-dep.webp),url(../img/theme/he-phao.webp),url(../img/theme/he-dua.webp),url(../img/theme/he-cat.webp);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
-#talk.nen-he{background-position:right 8% top 8%,right 24% bottom calc(var(--san) - 76px),right 13% bottom calc(var(--san) - 50px),right 3% bottom calc(var(--san) - 56px),right 34% bottom 40px,right 2% bottom 24px,left 22% bottom 30px,left -30px bottom calc(var(--san) - 90px),center bottom;background-size:auto 18vh,auto 11vh,auto 16vh,auto 14vh,auto 9vh,auto 13vh,auto 16vh,auto 62vh,100% var(--san)}
-@media (orientation:portrait) and (max-width:600px){
- #talk.nen-he{--san:calc(var(--dlg) + 100px);padding-top:104px;background-position:left 34% top 8px,right 92px bottom calc(var(--san) - 80px),right 6px bottom calc(var(--san) - 66px),right 52px bottom calc(var(--san) - 30px),right 8px bottom 8px,0 0,0 0,right -22px bottom calc(var(--san) - 84px),center bottom;background-size:auto 86px,auto 52px,auto 78px,auto 60px,auto 34px,0 0,0 0,auto 260px,auto var(--san)}
- #talk.nen-he.choose{background-position:left 34% top 8px,0 0,0 0,0 0,right 8px bottom 8px,0 0,0 0,right -22px bottom calc(var(--san) - 84px),center bottom;background-size:auto 86px,0 0,0 0,0 0,auto 34px,0 0,0 0,auto 260px,auto var(--san)}
-}
-@media (orientation:portrait) and (max-width:600px) and (max-height:700px){ #talk.nen-he{padding-top:62px} }
-@media (orientation:landscape) and (max-height:500px){
- #talk.nen-he{--san:84px;padding-right:104px;background-position:right 12px top 8px,right 26px bottom 14px,right 4px bottom 34px,right 56px bottom 48px,right 4px bottom 4px,0 0,0 0,left -16px bottom 34px,center bottom;background-size:auto 80px,auto 46px,auto 66px,auto 52px,auto 30px,0 0,0 0,auto 84dvh,100% var(--san)}
-}
-
-/* v4.15: biểu tượng của Carlo có viền sticker trắng */
-#talk #emote{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 6px #0006)}
-
-/* v4.15: biểu tượng nằm cạnh đầu Carlo, cỡ theo chiều cao người Carlo. --w là bề rộng ảnh đang hiển thị */
-#talk .actor{container-type:size}
-#talk #emote{--w:min(100cqw,107.5cqh);--day:0px;line-height:1;font-size:calc(var(--w)*.17);
- left:calc(50cqw + var(--w)*.13 + var(--day));top:calc(100cqh - var(--w)*.93)}
-@media (max-height:500px) and (orientation:landscape){
- #talk #face[data-k="thinking"]~#emote{--day:19cqw}
-}
-#talk.nen-tet::after,#talk.nen-trung-thu::after,#talk.nen-he::after{display:none}

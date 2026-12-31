@@ -77,3 +77,4 @@ Nếu nhánh chính không tên `main`, sửa hai chỗ `main` trong `.github/wo
 - v4.16: nền Mùa Hè ở Góc suy ngẫm dùng bộ hình tách nền mới (cát, mặt trời, dừa, cua, xô, trái dừa, vỏ sò).
 - v4.17: Tết và Trung Thu dùng bộ hình tách nền mới (tách từ nền xanh); cây dừa Mùa Hè mọc từ bãi cát.
 - v4.18: rèm Tết trên màn dọc chỉ chiếm tổng khoảng 1/3 bề ngang.
+- v4.19: chặn mã hình không hợp lệ khi nhập ZIP; tách CSS Góc suy ngẫm sang css/talk.css và bỏ khai báo thừa; bỏ tools/sticker.py (còn trong lịch sử git).
